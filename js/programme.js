@@ -40,3 +40,44 @@ export function phaseDu(date, dates) {
   if (r <= 2) return 2;
   return 3;
 }
+
+const ROTATION_PHASE_3 = [11, 12, 13, 7];
+
+/** Séance prévue un jour donné : { phase, coeur (ou null), libre, course }. */
+export function seanceDuJour(date, dates) {
+  const phase = phaseDu(date, dates);
+  const base = { phase, coeur: null, libre: false, course: false };
+  if (phase === 0) return base;
+
+  if (phase === 1) {
+    const d = diffJours(dates.debut, date);
+    const semaine = Math.floor(d / 7);
+    const jour = d % 7;
+    if (jour === 6) return { ...base, libre: true };
+    if (semaine < 2) return { ...base, coeur: jour + 1 };
+    const k = (semaine - 2) * 6 + jour;
+    return { ...base, coeur: (k % 8) + 1 };
+  }
+
+  if (phase === 2) {
+    const r = diffJours(dates.repetition, date);
+    if (r <= -2) return { ...base, coeur: (r + 7) % 2 === 0 ? 9 : 7 };
+    if (r === -1) return { ...base, coeur: 14 };
+    if (r === 0) return { ...base, course: true };
+    if (r === 1) return { ...base, coeur: 10 };
+    return { ...base, libre: true };
+  }
+
+  if (phase === 3) {
+    const d = diffJours(ajouterJours(dates.repetition, 3), date);
+    const jour = d % 7;
+    if (jour === 6) return { ...base, libre: true };
+    const n = Math.floor(d / 7) * 6 + jour;
+    return { ...base, coeur: ROTATION_PHASE_3[n % 4] };
+  }
+
+  const c = diffJours(date, dates.ctt);
+  if (c === 0) return { ...base, course: true };
+  if (c === 1) return { ...base, coeur: 14 };
+  return { ...base, coeur: 13 };
+}
