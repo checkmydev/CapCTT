@@ -4,8 +4,10 @@ import { aujourdhuiLocal } from './programme.js';
 import { esc } from './vue.js';
 import * as lancement from './ecrans/lancement.js';
 import * as accueil from './ecrans/accueil.js';
+import * as seance from './ecrans/seance.js';
+import { lireEnCours, ecrireEnCours } from './lecteur.js';
 
-const ECRANS = { accueil };
+const ECRANS = { accueil, seance };
 
 const store = (() => {
   try { return globalThis.localStorage; } catch { return undefined; }
@@ -71,11 +73,27 @@ async function chargerJSON(url, defaut) {
   }
 }
 
+ctx.audio.addEventListener('ended', () => {
+  const enCours = lireEnCours(store);
+  if (enCours && enCours.etape === 'lecture') ecrireEnCours(store, { ...enCours, etape: 'notes', statut: 'complete' });
+  ctx.lectureActive = false;
+  ctx.aller('#/seance/notes');
+});
+
+ctx.audio.addEventListener('error', () => {
+  if (!ctx.lectureActive) return;
+  ctx.lectureActive = false;
+  ecrireEnCours(store, null);
+  ctx.message = 'Impossible de lire la séance. Vérifie ta connexion, ou choisis une séance déjà téléchargée.';
+  ctx.aller('#/accueil');
+});
+
 async function demarrer() {
   [ctx.catalogue, ctx.coeurs] = await Promise.all([
     chargerJSON('contenu/seances.json', []),
     chargerJSON('contenu/coeurs.json', []),
   ]);
+  if (ctx.etat.dates && lireEnCours(store)) history.replaceState(null, '', '#/seance/notes');
   window.addEventListener('hashchange', rendre);
   rendre();
 }
