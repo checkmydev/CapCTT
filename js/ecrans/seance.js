@@ -143,6 +143,7 @@ function brancherNotes(racine, ctx, enCours) {
       confiance: valeurEchelle(racine, 'confiance'), note: racine.querySelector('#note').value.trim(),
     });
     ctx.maj(etat);
+    ctx.precharger?.();
     ecrireEnCours(ctx.store, null);
     ctx.message = etat.palier > avant
       ? `Bravo : tu passes au palier ${etat.palier}, ${PALIERS[etat.palier - 1]}.`

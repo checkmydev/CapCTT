@@ -39,6 +39,18 @@ const ctx = {
     else location.hash = route;
   },
   rendre: () => rendre(),
+  // Demande au service worker de précharger les prochaines séances (sans effet s'il est indisponible).
+  async precharger() {
+    try {
+      if (!('serviceWorker' in navigator) || !ctx.etat.dates) return;
+      const actif = navigator.serviceWorker.controller
+        ?? (await navigator.serviceWorker.getRegistration())?.active;
+      if (!actif) return;
+      const dispo = new Set(ctx.catalogue.map((s) => s.fichier));
+      const fichiers = aPrecharger(ctx.etat, ctx.aujourdhui()).filter((f) => dispo.has(f));
+      actif.postMessage({ type: 'precharger', fichiers });
+    } catch { /* sans service worker, rien à faire */ }
+  },
 };
 
 function route() {
@@ -95,12 +107,7 @@ function enregistrerServiceWorker() {
   if (!('serviceWorker' in navigator)) return;
   navigator.serviceWorker.register('./sw.js')
     .then(() => navigator.serviceWorker.ready)
-    .then((enregistrement) => {
-      if (!ctx.etat.dates) return;
-      const dispo = new Set(ctx.catalogue.map((s) => s.fichier));
-      const fichiers = aPrecharger(ctx.etat, ctx.aujourdhui()).filter((f) => dispo.has(f));
-      enregistrement.active?.postMessage({ type: 'precharger', fichiers });
-    })
+    .then(() => ctx.precharger())
     .catch(() => { /* hors ligne ou navigation privée : l'app fonctionne sans */ });
 }
 
