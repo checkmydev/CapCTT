@@ -1,0 +1,16 @@
+[
+  { "coeur": 1, "titre": "Le ski qui se cintre", "theme": "Angle de prise de carre et pression" },
+  { "coeur": 2, "titre": "Transfert de masse", "theme": "Je crée le déséquilibre" },
+  { "coeur": 3, "titre": "Transfert de charge", "theme": "Le pied extérieur, tôt" },
+  { "coeur": 4, "titre": "Chevilles et languette", "theme": "La prise de carres" },
+  { "coeur": 5, "titre": "Indépendance de jambes", "theme": "Une jambe porte, l'autre s'efface" },
+  { "coeur": 6, "titre": "Mouvement vertical", "theme": "Allègement, surpression, poussée active" },
+  { "coeur": 7, "titre": "Le virage complet", "theme": "Au ralenti, puis à vitesse réelle" },
+  { "coeur": 8, "titre": "Enchaînement de slalom", "theme": "Le rythme" },
+  { "coeur": 9, "titre": "Jour de course", "theme": "Reconnaissance, échauffement, portillon, deux manches" },
+  { "coeur": 10, "titre": "Débrief", "theme": "Garder le meilleur" },
+  { "coeur": 11, "titre": "Grands skis, grand rayon", "theme": "Le même geste, en plus patient" },
+  { "coeur": 12, "titre": "Vitesse et confiance", "theme": "Laisser filer" },
+  { "coeur": 13, "titre": "Ma manche du CTT", "theme": "Du portillon à la ligne" },
+  { "coeur": 14, "titre": "Veille de course", "theme": "Calme et sommeil" }
+]
