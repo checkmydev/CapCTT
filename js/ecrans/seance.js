@@ -13,9 +13,9 @@ function enLecture(ctx, enCours) {
 }
 
 export function html(ctx, param) {
+  if (param === 'capsule') return vueCapsule(ctx);
   const enCours = lireEnCours(ctx.store);
   if (enCours) return enLecture(ctx, enCours) ? vueLecture(ctx, enCours) : vueNotes(ctx, enCours);
-  if (param === 'capsule') return vueCapsule(ctx);
   if (param === 'notes') return `<section class="carte"><p>Aucune séance en cours.</p>${retour}</section>`;
   const coeur = Number(param);
   if (!Number.isInteger(coeur) || coeur < 1 || coeur > 14) return `<section class="carte"><p>Séance inconnue.</p>${retour}</section>`;
@@ -85,10 +85,19 @@ function vueNotes(ctx, enCours) {
       <label>Une note (facultatif) <textarea id="note" rows="3"></textarea></label>
       <p class="erreur" id="erreur" role="alert"></p>
       <button class="bouton" id="enregistrer">Enregistrer</button>
+      <button class="bouton secondaire" id="abandonner">Abandonner cette séance</button>
     </section>`;
 }
 
+// Vide la source audio : les commandes de l'écran verrouillé ne doivent pas relancer la séance.
+function viderAudio(ctx) {
+  ctx.audio.pause();
+  ctx.audio.removeAttribute('src');
+  ctx.audio.load();
+}
+
 export function brancher(racine, ctx, param) {
+  if (param === 'capsule') return;
   const enCours = lireEnCours(ctx.store);
   if (enLecture(ctx, enCours)) return brancherLecture(racine, ctx, enCours);
   if (enCours) return brancherNotes(racine, ctx, enCours);
@@ -109,7 +118,19 @@ function commencer(racine, ctx, coeur) {
   });
   ctx.lectureActive = true;
   ctx.audio.src = `audio/${s.fichier}`;
-  ctx.audio.play().catch(() => {});
+  const echec = () => {
+    if (!ctx.lectureActive) return;
+    ctx.lectureActive = false;
+    ecrireEnCours(ctx.store, null);
+    viderAudio(ctx);
+    ctx.message = "La lecture n'a pas pu démarrer : touche à nouveau Commencer.";
+    ctx.rendre();
+  };
+  try {
+    ctx.audio.play()?.catch(echec);
+  } catch {
+    echec();
+  }
   ctx.rendre();
 }
 
@@ -119,7 +140,7 @@ function brancherLecture(racine, ctx, enCours) {
     if (ctx.audio.duration) barre.value = ctx.audio.currentTime / ctx.audio.duration;
   };
   racine.querySelector('#arreter').addEventListener('click', () => {
-    ctx.audio.pause();
+    viderAudio(ctx);
     ctx.lectureActive = false;
     ecrireEnCours(ctx.store, { ...enCours, etape: 'notes', statut: 'partielle' });
     ctx.rendre();
@@ -127,6 +148,12 @@ function brancherLecture(racine, ctx, enCours) {
 }
 
 function brancherNotes(racine, ctx, enCours) {
+  racine.querySelector('#abandonner').addEventListener('click', () => {
+    if (!confirm("Abandonner cette séance sans l'enregistrer ?")) return;
+    viderAudio(ctx);
+    ecrireEnCours(ctx.store, null);
+    ctx.remplacer('#/accueil');
+  });
   racine.querySelector('#enregistrer').addEventListener('click', () => {
     const peurApres = valeurEchelle(racine, 'peurApres');
     if (peurApres === null) {
@@ -134,6 +161,7 @@ function brancherNotes(racine, ctx, enCours) {
       return;
     }
     const avant = ctx.etat.palier;
+    viderAudio(ctx);
     const etat = enregistrerSeance(ctx.etat, {
       date: enCours.debut, jour: enCours.jour, coeur: enCours.coeur, palier: enCours.palier,
       induction: enCours.induction, fichier: enCours.fichier,
@@ -150,6 +178,6 @@ function brancherNotes(racine, ctx, enCours) {
         ? `Bravo : tu passes au palier ${etat.palier}, ${PALIERS[etat.palier - 1]}.`
         : 'Séance enregistrée.';
     }
-    ctx.aller('#/accueil');
+    ctx.remplacer('#/accueil');
   });
 }

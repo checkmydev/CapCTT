@@ -1,4 +1,5 @@
 import { esc } from '../vue.js';
+import { lireEnCours } from '../lecteur.js';
 import { PALIERS, diffJours } from '../programme.js';
 import { seanceProposee, quotidienDu, enregistrerQuotidien } from '../etat.js';
 
@@ -16,6 +17,7 @@ export function html(ctx) {
       <p>${esc(PHASES[s.phase])} · pente : ${esc(PALIERS[etat.palier - 1])}</p>
       <p class="petit">${esc(completes)} séance(s) faite(s) · <span data-test="nb-preuves">${esc(etat.preuves.length)}</span> preuve(s)</p>
     </section>
+    ${carteEnCours(ctx)}
     ${carteSeance(ctx, s)}
     <section class="carte">
       <h2>Avant de chausser</h2>
@@ -32,6 +34,17 @@ export function html(ctx) {
       <label class="case"><input type="checkbox" id="q-mobilite"${q.mobilite ? ' checked' : ''}> Mobilité faite</label>
       <label class="case"><input type="checkbox" id="q-respiration"${q.respiration ? ' checked' : ''}> Respiration faite</label>
       <label>Sommeil de la nuit (heures) <input type="number" id="q-sommeil" min="0" max="14" step="0.5" value="${esc(q.sommeil)}"></label>
+    </section>`;
+}
+
+function carteEnCours(ctx) {
+  const enCours = lireEnCours(ctx.store);
+  if (!enCours) return '';
+  const lecture = ctx.lectureActive && enCours.etape === 'lecture';
+  return `
+    <section class="carte forte" data-test="seance-en-cours">
+      <h2>${lecture ? 'Séance en cours' : 'Séance à noter'}</h2>
+      <a class="bouton" href="#/seance/notes">${lecture ? 'Revenir à la séance' : 'Noter la séance'}</a>
     </section>`;
 }
 

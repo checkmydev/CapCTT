@@ -40,6 +40,11 @@ const ctx = {
     if (location.hash === route) rendre();
     else location.hash = route;
   },
+  // Comme aller, mais sans ajouter d'entrée à l'historique.
+  remplacer(route) {
+    if (location.hash === route) rendre();
+    else location.replace(route);
+  },
   rendre: () => rendre(),
   // Demande au service worker de précharger les prochaines séances (sans effet s'il est indisponible).
   async precharger() {
@@ -94,7 +99,12 @@ ctx.audio.addEventListener('ended', () => {
   const enCours = lireEnCours(store);
   if (enCours && enCours.etape === 'lecture') ecrireEnCours(store, { ...enCours, etape: 'notes', statut: 'complete' });
   ctx.lectureActive = false;
-  ctx.aller('#/seance/notes');
+  if (route().nom === 'seance') {
+    ctx.aller('#/seance/notes');
+    return;
+  }
+  ctx.message = 'Ta séance est terminée : note-la.';
+  if (route().nom === 'accueil') rendre();
 });
 
 ctx.audio.addEventListener('error', () => {
