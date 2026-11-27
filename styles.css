@@ -35,6 +35,7 @@ main { padding: 0 16px 24px; max-width: 640px; margin: -6px auto 0; position: re
 .acquis { list-style: none; display: flex; gap: 8px; margin: 0; padding: 0; }
 .acquis li { flex: 1 1 0; min-width: 0; padding: 12px 4px; border-radius: 16px; background: var(--ciel); }
 .acquis strong { display: block; font-size: 1.7rem; line-height: 1.15; font-weight: 800; color: var(--accent); }
+.acquis strong.mot { font-size: 1.2rem; line-height: 1.955rem; white-space: nowrap; }
 .acquis span { display: block; color: var(--doux); font-size: .85rem; line-height: 1.25; }
 .bandeau .echeance { margin: 12px 0 0; }
 .bandeau p { margin: 6px 0 0; }
@@ -58,7 +59,7 @@ main { padding: 0 16px 24px; max-width: 640px; margin: -6px auto 0; position: re
 label { display: block; margin: 10px 0; }
 label.case { display: flex; gap: 10px; align-items: center; }
 input[type=checkbox] { width: 22px; height: 22px; accent-color: #2f80c0; }
-input[type=date], input[type=number], textarea, select { display: block; width: 100%; margin-top: 4px; padding: 12px;
+input[type=date], input[type=number], input[type=text], textarea, select { display: block; width: 100%; margin-top: 4px; padding: 12px;
   font: inherit; color: var(--texte); background: var(--fond); border: 1.5px solid var(--bord); border-radius: 14px; }
 .echelle { display: flex; flex-wrap: wrap; gap: 7px; }
 .echelle label { margin: 0; }
@@ -131,3 +132,14 @@ main a:not(.bouton):focus-visible, .onglet:focus-visible, .panneau:focus-visible
 .explications { list-style: none; margin: 0; padding: 0; }
 .explications li { margin: 8px 0; padding: 10px 12px; background: var(--ciel); border-radius: 14px; }
 main > a.bouton { margin-bottom: 4px; }
+
+/* Sur la neige : consigne du jour, bilan, éducatifs personnels */
+.consigne { margin: 10px 0; padding: 14px 16px; border-radius: 16px; background: var(--ciel);
+            border-left: 5px solid var(--aube); font-size: 1.45rem; line-height: 1.25; font-weight: 800; }
+.consigne span { display: block; margin-bottom: 4px; font-size: .92rem; font-weight: 600; color: var(--doux); }
+.choix span { padding: 0 18px; }
+.educatifs-perso { list-style: none; margin: 0 0 6px; padding: 0; }
+.educatifs-perso li { display: flex; align-items: center; gap: 8px; margin: 8px 0; padding: 4px 4px 4px 12px;
+                      background: var(--ciel); border-radius: 14px; }
+.educatifs-perso li span { flex: 1 1 auto; min-width: 0; }
+.educatifs-perso .lien { flex: none; margin: 0; padding: 10px 8px; }

@@ -1,7 +1,9 @@
 import { esc } from '../vue.js';
 import { lireEnCours } from '../lecteur.js';
 import { PALIERS, diffJours } from '../programme.js';
-import { seanceProposee, quotidienDu, enregistrerQuotidien } from '../etat.js';
+import {
+  seanceProposee, quotidienDu, enregistrerQuotidien, themeDuJour, educatifsPersoDe, bilanNeigeDu,
+} from '../etat.js';
 import { ficheDe, premierePhrase } from '../contenu.js';
 
 const PHASES = ['Hors programme', 'Phase 1 · Intégrer le geste', 'Phase 2 · Répétition', 'Phase 3 · Grand rayon', 'Phase 4 · Affûtage'];
@@ -16,7 +18,7 @@ export function html(ctx) {
       <h2>Ce que tu as déjà accompli</h2>
       <ul class="acquis">
         <li><strong data-test="nb-seances">${esc(completes)}</strong> <span>${completes > 1 ? 'séances complètes' : 'séance complète'}</span></li>
-        <li><strong data-test="palier-atteint">Palier ${esc(etat.palier)}</strong> <span>${esc(PALIERS[etat.palier - 1])}</span></li>
+        <li><strong class="mot" data-test="palier-atteint">Palier ${esc(etat.palier)}</strong> <span>${esc(PALIERS[etat.palier - 1])}</span></li>
         <li><strong data-test="nb-preuves">${esc(etat.preuves.length)}</strong> <span>${etat.preuves.length > 1 ? 'preuves' : 'preuve'}</span></li>
       </ul>
       <p class="petit echeance" data-test="echeance"><span data-test="jours-ctt">J-${esc(diffJours(jour, etat.dates.ctt))}</span> avant le CTT · ${esc(PHASES[s.phase])}</p>
@@ -24,6 +26,7 @@ export function html(ctx) {
     ${carteInstaller(ctx)}
     ${carteEnCours(ctx)}
     ${carteSeance(ctx, s)}
+    ${carteNeige(ctx, jour)}
     <section class="carte">
       <h2>Avant de chausser</h2>
       <p>Respiration et formule-clé, debout, à l'arrêt.</p>
@@ -102,6 +105,27 @@ function carteSeance(ctx, s) {
       ${dispo
         ? `<p class="petit">${esc(Math.round(dispo.duree / 60))} min</p><a class="bouton" href="#/seance/${esc(s.coeur)}">Écouter</a>`
         : `<p class="avertissement" data-test="indisponible">Cette séance n'est pas encore disponible.</p>`}
+    </section>`;
+}
+
+// Produire : une seule consigne et quelques éducatifs pour la journée de ski.
+function carteNeige(ctx, jour) {
+  const theme = themeDuJour(ctx.etat, jour);
+  const fiche = ficheDe(ctx.fiches, theme);
+  const titre = ctx.coeurs.find((c) => c.coeur === theme)?.titre;
+  const educatifs = [
+    ...(fiche?.educatifs ?? []).map((texte) => `<li>${esc(texte)}</li>`),
+    ...educatifsPersoDe(ctx.etat, theme).map((texte) => `<li class="perso">${esc(texte)} <span class="petit">(à moi)</span></li>`),
+  ];
+  return `
+    <section class="carte" data-test="neige">
+      <h2>Aujourd'hui sur la neige</h2>
+      <p class="petit">Thème ${esc(theme)}${titre ? ` : ${esc(titre)}` : ''}</p>
+      ${fiche?.intention ? `<p class="consigne" data-test="consigne"><span>Une seule consigne :</span> ${esc(fiche.intention)}</p>` : ''}
+      ${educatifs.length ? `<ul class="points" data-test="educatifs">${educatifs.join('')}</ul>` : ''}
+      <p class="petit">Choisis la pente avec ton entraîneur.</p>
+      ${bilanNeigeDu(ctx.etat, jour) ? `<p class="petit" data-test="bilan-fait">Bilan du jour enregistré. Tu peux le refaire.</p>` : ''}
+      <a class="bouton secondaire" href="#/neige">Faire le bilan de ma journée de ski</a>
     </section>`;
 }
 

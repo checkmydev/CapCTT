@@ -83,3 +83,60 @@ export function explicationsDe(etat, fiche) {
     .filter((x) => x.fiche === fiche && typeof x.texte === 'string' && x.texte.trim() !== '')
     .reverse();
 }
+
+const estCoeur = (n) => Number.isInteger(n) && n >= 1 && n <= 14;
+
+/**
+ * Thème à travailler sur la neige : le cœur de la séance du jour si elle en a un,
+ * sinon celui de la dernière séance enregistrée, sinon 3 (le pied extérieur, tôt).
+ */
+export function themeDuJour(etat, jour) {
+  const prevu = etat.dates ? seanceDuJour(jour, etat.dates).coeur : null;
+  if (prevu !== null) return prevu;
+  for (let i = etat.seances.length - 1; i >= 0; i--) if (estCoeur(etat.seances[i].coeur)) return etat.seances[i].coeur;
+  return 3;
+}
+
+export const PENTES = ['verte', 'bleue', 'rouge', 'rouge raide', 'noire'];
+const INTENTIONS = ['oui', 'partiel', 'non'];
+
+export function bilanNeigeDu(etat, jour) {
+  return etat.neige.find((b) => b.jour === jour) ?? null;
+}
+
+/**
+ * Bilan d'une journée de ski : un seul par jour (le nouveau remplace celui du même jour).
+ * Une preuve non vide est ajoutée au journal avec la source « neige ».
+ * Renvoie { etat, erreurs } ; en cas d'erreur l'état est inchangé.
+ */
+export function enregistrerBilanNeige(etat, { date, jour, intention, pente, theme, preuve } = {}) {
+  const erreurs = [];
+  if (!INTENTIONS.includes(intention)) erreurs.push('Dis si tu as tenu ta consigne : oui, en partie ou non.');
+  if (!PENTES.includes(pente)) erreurs.push('Choisis la pente la plus raide skiée.');
+  if (erreurs.length) return { etat, erreurs };
+  const autres = etat.neige.filter((b) => b.jour !== jour);
+  const neige = [...autres, { date, jour, intention, pente, theme }]
+    .sort((a, b) => String(a.jour ?? '').localeCompare(String(b.jour ?? '')));
+  return { etat: ajouterPreuve({ ...etat, neige }, preuve, 'neige', date), erreurs: [] };
+}
+
+const educatifDuTheme = (theme) => (x) => x.theme === theme && typeof x.texte === 'string' && x.texte.trim() !== '';
+
+/** Textes des éducatifs personnels d'un thème, dans l'ordre d'ajout. */
+export function educatifsPersoDe(etat, theme) {
+  return etat.educatifsPerso.filter(educatifDuTheme(theme)).map((x) => x.texte);
+}
+
+export function ajouterEducatifPerso(etat, theme, texte) {
+  const t = String(texte ?? '').trim();
+  if (!t || !estCoeur(theme) || educatifsPersoDe(etat, theme).includes(t)) return etat;
+  return { ...etat, educatifsPerso: [...etat.educatifsPerso, { theme, texte: t }] };
+}
+
+/** Retire le `index`-ième éducatif personnel du thème (index dans la liste de educatifsPersoDe). */
+export function retirerEducatifPerso(etat, theme, index) {
+  const positions = [];
+  etat.educatifsPerso.forEach((x, i) => { if (educatifDuTheme(theme)(x)) positions.push(i); });
+  if (!Number.isInteger(index) || index < 0 || index >= positions.length) return etat;
+  return { ...etat, educatifsPerso: etat.educatifsPerso.filter((_, i) => i !== positions[index]) };
+}
