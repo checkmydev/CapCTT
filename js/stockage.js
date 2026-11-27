@@ -7,7 +7,7 @@ const LISTES = ['seances', 'preuves', 'explications', 'neige', 'educatifsPerso',
 
 export function etatVide() {
   return {
-    version: VERSION, dates: null, palier: 1,
+    version: VERSION, dates: null, palier: 1, palierDepuis: null,
     seances: [], preuves: [], explications: [], neige: [], educatifsPerso: [], quotidien: [],
   };
 }
@@ -20,6 +20,8 @@ function normaliser(brut) {
   // palier : entier 1..6, chaîne numérique acceptée
   const palier = typeof brut.palier === 'string' && brut.palier.trim() !== '' ? Number(brut.palier) : brut.palier;
   etat.palier = Number.isInteger(palier) && palier >= 1 && palier <= 6 ? palier : 1;
+  // date du dernier changement de palier : chaîne non vide, sinon null
+  etat.palierDepuis = typeof brut.palierDepuis === 'string' && brut.palierDepuis.trim() !== '' ? brut.palierDepuis : null;
   // listes : seulement des objets non nuls
   for (const cle of LISTES) {
     etat[cle] = Array.isArray(brut[cle]) ? brut[cle].filter((x) => x !== null && typeof x === 'object' && !Array.isArray(x)) : [];
@@ -68,6 +70,7 @@ export function creerStockage(store) {
       try {
         texte = store.getItem(CLE);
       } catch {
+        api.ecritureBloquee = true;
         return etatVide();
       }
       if (!texte) return etatVide();

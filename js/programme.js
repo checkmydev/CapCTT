@@ -107,17 +107,23 @@ export function palierPour(coeur, palierAtteint) {
 
 /**
  * Palier après prise en compte de l'historique (montée uniquement ; redescente manuelle ailleurs).
- * Ne compte que les séances postérieures à la dernière séance faite à un palier supérieur.
+ * Ne compte que les séances postérieures à la dernière séance faite à un palier supérieur et,
+ * si `depuis` (ISO, date ou date-heure du dernier changement de palier) est fourni, postérieures à `depuis`.
  */
-export function nouveauPalier(palier, seances) {
+export function nouveauPalier(palier, seances, depuis = null) {
   // copie triée par date ISO (tri stable ; date absente = '', l'ordre du tableau est alors conservé)
-  const triees = [...seances].sort((x, y) => (x.date ?? '').localeCompare(y.date ?? ''));
+  let triees = [...seances].sort((x, y) => (x.date ?? '').localeCompare(y.date ?? ''));
+  if (depuis) triees = triees.filter((x) => (x.date ?? '') > depuis);
   const faite = (x) => x.statut === 'complete' && coeurDependPalier(x.coeur);
   let debut = 0;
-  triees.forEach((x, i) => { if (faite(x) && x.palier > palier) debut = i + 1; });
-  const valables = triees.slice(debut).filter((x) => faite(x) && x.palier === palier);
+  triees.forEach((x, i) => { if (faite(x) && Number(x.palier) > palier) debut = i + 1; });
+  const valables = triees.slice(debut).filter((x) => faite(x) && Number(x.palier) === palier);
   if (valables.length < 2) return palier;
-  const calme = (x) => Number.isFinite(x.peurApres) && x.peurApres <= SEUIL_PEUR;
+  const calme = (x) => {
+    if (x.peurApres === null || x.peurApres === undefined || x.peurApres === '') return false;
+    const n = Number(x.peurApres);
+    return Number.isFinite(n) && n <= SEUIL_PEUR;
+  };
   if (valables.slice(-2).every(calme)) return Math.min(palier + 1, PALIER_MAX);
   return palier;
 }
