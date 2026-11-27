@@ -8,6 +8,7 @@ import * as seance from './ecrans/seance.js';
 import * as preuves from './ecrans/preuves.js';
 import * as reglages from './ecrans/reglages.js';
 import { lireEnCours, ecrireEnCours } from './lecteur.js';
+import { aPrecharger } from './etat.js';
 
 const ECRANS = { accueil, seance, preuves, reglages };
 
@@ -90,6 +91,19 @@ ctx.audio.addEventListener('error', () => {
   ctx.aller('#/accueil');
 });
 
+function enregistrerServiceWorker() {
+  if (!('serviceWorker' in navigator)) return;
+  navigator.serviceWorker.register('./sw.js')
+    .then(() => navigator.serviceWorker.ready)
+    .then((enregistrement) => {
+      if (!ctx.etat.dates) return;
+      const dispo = new Set(ctx.catalogue.map((s) => s.fichier));
+      const fichiers = aPrecharger(ctx.etat, ctx.aujourdhui()).filter((f) => dispo.has(f));
+      enregistrement.active?.postMessage({ type: 'precharger', fichiers });
+    })
+    .catch(() => { /* hors ligne ou navigation privée : l'app fonctionne sans */ });
+}
+
 async function demarrer() {
   [ctx.catalogue, ctx.coeurs] = await Promise.all([
     chargerJSON('contenu/seances.json', []),
@@ -98,6 +112,7 @@ async function demarrer() {
   if (ctx.etat.dates && lireEnCours(store)) history.replaceState(null, '', '#/seance/notes');
   window.addEventListener('hashchange', rendre);
   rendre();
+  enregistrerServiceWorker();
 }
 
 demarrer();
