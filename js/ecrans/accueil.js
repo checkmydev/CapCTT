@@ -10,12 +10,15 @@ export function html(ctx) {
   const { etat } = ctx;
   const s = seanceProposee(etat, jour);
   const completes = etat.seances.filter((x) => x.statut === 'complete').length;
-  const q = quotidienDu(etat, jour);
   return `
-    <section class="bandeau">
-      <p class="compteur"><strong data-test="jours-ctt">J-${esc(diffJours(jour, etat.dates.ctt))}</strong> avant le CTT</p>
-      <p>${esc(PHASES[s.phase])} · pente : ${esc(PALIERS[etat.palier - 1])}</p>
-      <p class="petit">${esc(completes)} séance(s) faite(s) · <span data-test="nb-preuves">${esc(etat.preuves.length)}</span> preuve(s)</p>
+    <section class="bandeau progression" data-test="progression">
+      <h2>Ce que tu as déjà accompli</h2>
+      <ul class="acquis">
+        <li><strong data-test="nb-seances">${esc(completes)}</strong> <span>${completes > 1 ? 'séances complètes' : 'séance complète'}</span></li>
+        <li><strong data-test="palier-atteint">Palier ${esc(etat.palier)}</strong> <span>${esc(PALIERS[etat.palier - 1])}</span></li>
+        <li><strong data-test="nb-preuves">${esc(etat.preuves.length)}</strong> <span>${etat.preuves.length > 1 ? 'preuves' : 'preuve'}</span></li>
+      </ul>
+      <p class="petit echeance" data-test="echeance"><span data-test="jours-ctt">J-${esc(diffJours(jour, etat.dates.ctt))}</span> avant le CTT · ${esc(PHASES[s.phase])}</p>
     </section>
     ${carteInstaller(ctx)}
     ${carteEnCours(ctx)}
@@ -30,7 +33,15 @@ export function html(ctx) {
       <select id="choix-coeur" aria-label="Choisir une séance">${ctx.coeurs.map((c) => `<option value="${esc(c.coeur)}">${esc(c.coeur)}. ${esc(c.titre)}</option>`).join('')}</select>
       <button class="bouton secondaire" id="aller-choix">Ouvrir</button>
     </section>
-    <section class="carte">
+    ${carteRoutine(ctx, jour)}`;
+}
+
+// Affichée seulement si l'option « Suivre ma routine du jour » est activée dans les réglages.
+function carteRoutine(ctx, jour) {
+  if (!ctx.routineActive?.()) return '';
+  const q = quotidienDu(ctx.etat, jour);
+  return `
+    <section class="carte" data-test="routine">
       <h2>Ma routine du jour</h2>
       <label class="case"><input type="checkbox" id="q-mobilite"${q.mobilite ? ' checked' : ''}> Mobilité faite</label>
       <label class="case"><input type="checkbox" id="q-respiration"${q.respiration ? ' checked' : ''}> Respiration faite</label>
@@ -109,9 +120,9 @@ export function brancher(racine, ctx) {
   racine.querySelector('#aller-choix').addEventListener('click', () => {
     ctx.aller(`#/seance/${racine.querySelector('#choix-coeur').value}`);
   });
-  racine.querySelector('#q-mobilite').addEventListener('change', (e) => maj({ mobilite: e.target.checked }));
-  racine.querySelector('#q-respiration').addEventListener('change', (e) => maj({ respiration: e.target.checked }));
-  racine.querySelector('#q-sommeil').addEventListener('change', (e) => {
+  racine.querySelector('#q-mobilite')?.addEventListener('change', (e) => maj({ mobilite: e.target.checked }));
+  racine.querySelector('#q-respiration')?.addEventListener('change', (e) => maj({ respiration: e.target.checked }));
+  racine.querySelector('#q-sommeil')?.addEventListener('change', (e) => {
     const v = e.target.value === '' ? null : Number(e.target.value);
     maj({ sommeil: Number.isFinite(v) ? v : null });
   });

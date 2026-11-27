@@ -43,8 +43,8 @@ function vueAvant(ctx, coeur) {
     : `<p class="petit">Pas encore de preuve. Après ta prochaine journée de ski, note un moment où ça a marché.</p>`;
   const action = disponible(ctx, s.fichier)
     ? `<section class="carte">
-         <h2>Ta peur, maintenant, dans cette pente imaginée</h2>
-         ${echelle('peurAvant', 0, 10, null, 'aucune', 'maximale', 'Ta peur, maintenant, dans cette pente imaginée')}
+         <h2>Ta tension, maintenant, dans cette pente imaginée</h2>
+         ${echelle('peurAvant', 0, 10, null, 'aucune', 'maximale', 'Ta tension, maintenant, dans cette pente imaginée')}
          <p class="erreur" id="erreur" role="alert"></p>
          <button class="bouton" id="commencer">Commencer la séance</button>
        </section>`
@@ -79,7 +79,7 @@ function vueNotes(ctx, enCours) {
       ${partielle ? `<p class="avertissement" data-test="partielle">Séance interrompue : elle sera notée comme partielle et ne comptera pas pour ta progression de pente.</p>` : ''}
     </section>
     <section class="carte">
-      <h3>Ta peur, maintenant, dans la pente imaginée</h3>${echelle('peurApres', 0, 10, null, 'aucune', 'maximale', 'Ta peur, maintenant, dans la pente imaginée')}
+      <h3>Ta tension, maintenant, dans la pente imaginée</h3>${echelle('peurApres', 0, 10, null, 'aucune', 'maximale', 'Ta tension, maintenant, dans la pente imaginée')}
       <h3>Netteté de l'image mentale</h3>${echelle('image', 1, 5, null, 'floue', 'très nette', "Netteté de l'image mentale")}
       <h3>Ressenti du pied extérieur</h3>${echelle('piedExt', 1, 5, null, 'absent', 'très présent', 'Ressenti du pied extérieur')}
       <h3>Confiance</h3>${echelle('confiance', 1, 5, null, 'faible', 'totale', 'Confiance')}
@@ -108,7 +108,7 @@ export function brancher(racine, ctx, param) {
 function commencer(racine, ctx, coeur) {
   const peurAvant = valeurEchelle(racine, 'peurAvant');
   if (peurAvant === null) {
-    racine.querySelector('#erreur').textContent = 'Note ta peur avant de commencer.';
+    racine.querySelector('#erreur').textContent = 'Note ta tension avant de commencer.';
     return;
   }
   const jour = ctx.aujourdhui();
@@ -163,7 +163,7 @@ function brancherNotes(racine, ctx, enCours) {
   racine.querySelector('#enregistrer').addEventListener('click', () => {
     const peurApres = valeurEchelle(racine, 'peurApres');
     if (peurApres === null) {
-      racine.querySelector('#erreur').textContent = 'Note ta peur après la séance.';
+      racine.querySelector('#erreur').textContent = 'Note ta tension après la séance.';
       return;
     }
     const avant = ctx.etat.palier;

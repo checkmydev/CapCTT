@@ -31,8 +31,12 @@ body { margin: 0; background: var(--fond); color: var(--texte);
 main { padding: 0 16px 24px; max-width: 640px; margin: -6px auto 0; position: relative; }
 .bandeau { background: var(--surface); border-radius: var(--rayon); box-shadow: var(--ombre);
            padding: 18px; margin: 0 0 14px; text-align: center; }
-.compteur { margin: 0; color: var(--doux); }
-.compteur strong { display: block; font-size: 3rem; line-height: 1.05; font-weight: 800; color: var(--aube); }
+.bandeau h2 { margin: 0 0 10px; font-size: 1rem; font-weight: 800; color: var(--doux); }
+.acquis { list-style: none; display: flex; gap: 8px; margin: 0; padding: 0; }
+.acquis li { flex: 1 1 0; min-width: 0; padding: 12px 4px; border-radius: 16px; background: var(--ciel); }
+.acquis strong { display: block; font-size: 1.7rem; line-height: 1.15; font-weight: 800; color: var(--accent); }
+.acquis span { display: block; color: var(--doux); font-size: .85rem; line-height: 1.25; }
+.bandeau .echeance { margin: 12px 0 0; }
 .bandeau p { margin: 6px 0 0; }
 .carte { background: var(--surface); border-radius: var(--rayon); box-shadow: var(--ombre);
          padding: 18px; margin: 14px 0; border: 0; }

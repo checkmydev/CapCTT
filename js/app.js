@@ -25,7 +25,19 @@ function installationMasquee() {
   try { return Boolean(store?.getItem(CLE_INSTALLATION)); } catch { return false; }
 }
 
+const CLE_ROUTINE = 'capctt.routine';
+
 const ctx = {
+  // Suivi de la routine du jour (mobilité, respiration, sommeil) : désactivé par défaut.
+  routineActive() {
+    try { return store?.getItem(CLE_ROUTINE) === '1'; } catch { return false; }
+  },
+  definirRoutine(active) {
+    try {
+      if (active) store?.setItem(CLE_ROUTINE, '1');
+      else store?.removeItem(CLE_ROUTINE);
+    } catch { /* préférence non enregistrée */ }
+  },
   invitationInstallation: null,
   modeInstallation: () => modeInstallation({
     standalone: estInstallee(),

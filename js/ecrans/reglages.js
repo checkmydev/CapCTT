@@ -17,8 +17,13 @@ export function html(ctx) {
     <section class="carte">
       <h2>Palier de pente</h2>
       <p data-test="palier">Palier ${esc(e.palier)} : ${esc(PALIERS[e.palier - 1])}</p>
-      <p class="petit">Tu montes tout seul après deux séances complètes avec une peur de 3 ou moins. Tu peux redescendre quand tu veux.</p>
+      <p class="petit">Tu montes tout seul après deux séances complètes avec une tension de 3 ou moins. Tu peux redescendre quand tu veux.</p>
       <button class="bouton secondaire" id="redescendre"${e.palier <= 1 ? ' disabled' : ''}>Redescendre d'un palier</button>
+    </section>
+    <section class="carte">
+      <h2>Mon accueil</h2>
+      <label class="case"><input type="checkbox" id="opt-routine"${ctx.routineActive?.() ? ' checked' : ''}> Suivre ma routine du jour</label>
+      <p class="petit">Mobilité, respiration et sommeil, à cocher chaque jour sur l'accueil. À activer seulement si ça t'aide.</p>
     </section>
     <section class="carte">
       <h2>Sauvegarde</h2>
@@ -32,7 +37,7 @@ export function html(ctx) {
     <section class="carte">
       <h2>Prudence</h2>
       <p>${esc(PRUDENCE)}</p>
-      <p class="petit">L'échelle de pente sert à apaiser une peur excessive. Sur la neige, monte en raideur progressivement, avec ton entraîneur.</p>
+      <p class="petit">L'échelle de pente sert à apaiser une tension excessive. Sur la neige, monte en raideur progressivement, avec ton entraîneur.</p>
     </section>`;
 }
 
@@ -51,6 +56,8 @@ export function brancher(racine, ctx) {
     ctx.maj(changerPalier(ctx.etat, ctx.etat.palier - 1, horodatageLocal()));
     ctx.rendre();
   });
+
+  racine.querySelector('#opt-routine').addEventListener('change', (ev) => ctx.definirRoutine(ev.target.checked));
 
   racine.querySelector('#exporter').addEventListener('click', () => {
     const url = URL.createObjectURL(new Blob([exporterJSON(ctx.etat)], { type: 'application/json' }));
