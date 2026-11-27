@@ -1,0 +1,363 @@
+[
+  {
+    "coeur": 1,
+    "principe": [
+      "Le ski tourne par déformation : il se courbe, et c'est cette courbure qui dessine le virage.",
+      "Sa forme, plus large à la spatule et au talon qu'au patin, facilite cette mise en courbe.",
+      "La déformation vient de deux choses réunies : l'angle de prise de carre et la pression.",
+      "L'un sans l'autre ne suffit pas : un ski incliné sans charge ne se courbe pas, un ski chargé à plat non plus.",
+      "Tout le reste de la technique sert à produire ces deux ingrédients, au bon moment."
+    ],
+    "erreurs": [
+      "Le ski pivote et dérape au lieu de se courber : la trace est large et floue.",
+      "Le ski est sur la carre, mais sans pression : il file tout droit et le virage s'allonge.",
+      "La pression arrive sur un ski encore à plat : il glisse de côté au lieu de mordre."
+    ],
+    "limites": [],
+    "question": "Explique avec tes mots pourquoi ton ski tourne, et ce qu'il te faut pour le faire tourner.",
+    "reference": "Mon ski tourne parce qu'il se déforme. Pour le déformer, je dois combiner un angle de prise de carre et de la pression. Si l'un des deux manque, le ski ne se courbe pas et je dérape ou je file droit.",
+    "intention": "Incline ton ski et appuie dessus",
+    "educatifs": [
+      "Traces coupées sur pente douce : deux lignes fines dans la neige, sans dérapage.",
+      "Traversée sur les carres : incline les skis et sens-les remonter seuls vers l'amont.",
+      "Même virage avec plus ou moins d'angle et de pression, pour sentir le rayon changer."
+    ]
+  },
+  {
+    "coeur": 2,
+    "principe": [
+      "Le transfert de masse, c'est créer le déséquilibre : tu amènes ta masse vers l'intérieur du virage.",
+      "Ce déséquilibre s'appelle l'inclinaison. C'est toi qui le décides.",
+      "Il se crée tôt : ton corps part vers l'intérieur avant la ligne de pente, skis encore en travers.",
+      "L'inclinaison donne l'angle de prise de carre. Le transfert de charge vient ensuite gérer ce déséquilibre.",
+      "La masse part d'abord, la charge suit."
+    ],
+    "erreurs": [
+      "Le corps reste au-dessus des skis jusqu'à la ligne de pente : l'angle arrive trop tard.",
+      "Les épaules partent vers l'intérieur, mais le bassin reste en arrière, côté montagne.",
+      "En pente raide, le corps se retient vers l'amont : les skis pivotent au lieu de couper."
+    ],
+    "limites": [],
+    "question": "Explique avec tes mots ce qu'est le transfert de masse, et à quel moment du virage tu le fais.",
+    "reference": "Le transfert de masse, c'est moi qui crée le déséquilibre en amenant ma masse vers l'intérieur du virage : je m'incline. Je le fais dès la sortie de la transition, avant la ligne de pente, alors que mes skis sont encore en travers. Ce déséquilibre, je le gère ensuite par le transfert de charge.",
+    "intention": "Bascule vers l'intérieur avant la ligne de pente",
+    "educatifs": [
+      "Festons en traversée : bascule vers l'aval, laisse les skis prendre la carre, puis reviens.",
+      "Virages bras écartés, comme un avion, pour sentir l'inclinaison de tout le corps.",
+      "Virages coupés sur pente douce en t'inclinant dès la fin de la transition, skis encore en travers."
+    ]
+  },
+  {
+    "coeur": 3,
+    "principe": [
+      "Le transfert de charge, c'est charger volontairement le pied extérieur.",
+      "C'est un transfert de poids décidé : tu ne l'attends pas, tu le fais.",
+      "Il gère le déséquilibre que tu as créé par le transfert de masse.",
+      "Il se fait tôt, avant la porte : le ski a alors tout le haut du virage pour se déformer.",
+      "Pendant que le pied extérieur charge, le pied intérieur s'allège."
+    ],
+    "erreurs": [
+      "Le poids arrive sur le pied extérieur après la porte.",
+      "Le poids reste réparti sur les deux pieds : aucun des deux skis ne se déforme vraiment.",
+      "Le poids reste sur le ski intérieur, côté montagne, et le ski extérieur dérape.",
+      "La charge arrive d'un coup, en bas du virage, et le ski décroche."
+    ],
+    "limites": [
+      "Si tu dois tendre complètement ta jambe d'appui pour résister à la charge, tu perds ton centrage et ta mobilité."
+    ],
+    "question": "Explique avec tes mots la différence entre transfert de masse et transfert de charge, et quand tu charges ton pied extérieur.",
+    "reference": "Par le transfert de masse, je crée le déséquilibre en m'inclinant vers l'intérieur. Par le transfert de charge, je le gère : je mets volontairement mon poids sur le pied extérieur, pendant que le pied intérieur s'allège. Je le fais tôt, avant la porte, pour que mon ski soit déjà courbé quand je la passe.",
+    "intention": "Charge ton pied extérieur avant la porte",
+    "educatifs": [
+      "Virages sur le seul ski extérieur, pied intérieur levé dès l'entrée.",
+      "Pas tournants : passe d'un pied à l'autre en posant franchement le poids sur le nouveau pied extérieur.",
+      "Dans un tracé facile, dis « pied » à voix haute au moment où tu charges : il doit tomber avant la porte."
+    ]
+  },
+  {
+    "coeur": 4,
+    "principe": [
+      "La qualité de la charge tient à trois choses : l'appui languette, la rotation et la mobilité des chevilles.",
+      "L'appui languette, c'est ton tibia qui presse vers l'avant : la pression va vers l'avant du ski.",
+      "La mobilité, c'est une cheville souple et disponible, jamais figée dans la chaussure.",
+      "La rotation, c'est tout ton corps qui accompagne le sens du virage, pour orienter tes jambes et ton bassin.",
+      "La prise de carre part du bas : chevilles et genoux orientent le ski, tôt, dès l'entrée."
+    ],
+    "erreurs": [
+      "Le tibia quitte la languette à l'entrée : le poids part sur les talons et la spatule n'accroche pas.",
+      "Les chevilles sont bloquées : la prise de carre vient seulement de la hanche, et elle arrive tard.",
+      "Le buste reste tourné vers l'ancien virage : les jambes et le bassin ne suivent pas la courbe."
+    ],
+    "limites": [],
+    "question": "Explique avec tes mots ce qui fait une charge de qualité, et le rôle de tes chevilles à l'entrée du virage.",
+    "reference": "Une charge de qualité, c'est une charge avec appui languette, avec une rotation de tout le corps dans le sens du virage, et avec des chevilles mobiles. Mon tibia presse vers l'avant pour mettre l'avant du ski en pression. Mes chevilles et mes genoux, souples, orientent le ski sur la carre dès l'entrée.",
+    "intention": "Presse la languette, chevilles souples",
+    "educatifs": [
+      "Virages faciles avec les crochets du haut desserrés, pour sentir la cheville fléchir et le tibia sur la languette.",
+      "En traversée, changements de carre par les seules chevilles et les genoux, buste calme.",
+      "Virages sans bâtons, mains sur les genoux, pour sentir les genoux guider la prise de carre."
+    ]
+  },
+  {
+    "coeur": 5,
+    "principe": [
+      "L'indépendance de jambes, c'est faire travailler tes deux jambes différemment : l'une charge, l'autre s'allège et s'adapte.",
+      "Son but : moduler la répartition de la charge entre tes deux appuis, pour charger surtout l'appui extérieur.",
+      "La charge peut aller jusqu'à reposer entièrement sur un seul appui.",
+      "Tu peux charger autant que tu veux, tant que tu restes capable de fléchir.",
+      "La jambe intérieure ne porte presque rien, mais elle reste active : elle se replie et suit le terrain."
+    ],
+    "erreurs": [
+      "Les deux jambes font la même chose : même flexion, même charge, comme un seul bloc.",
+      "La jambe intérieure reste longue et porte du poids : le ski extérieur perd son appui.",
+      "La jambe extérieure est verrouillée, tendue : elle encaisse la charge sans pouvoir l'ajuster."
+    ],
+    "limites": [
+      "La limite est atteinte quand tu dois tendre complètement ta jambe d'appui pour résister à la charge : tu ne peux plus gérer ton centrage ni garder de la mobilité.",
+      "Une amplitude de flexion réduite reste acceptable dans certaines conditions ; la jambe verrouillée, non."
+    ],
+    "question": "Explique avec tes mots à quoi sert l'indépendance de jambes, et où se trouve sa limite.",
+    "reference": "L'indépendance de jambes me sert à répartir la charge entre mes deux appuis, pour charger surtout l'extérieur, parfois lui seul. Une jambe charge, l'autre s'allège et s'adapte. La limite, c'est quand je dois tendre complètement ma jambe d'appui pour tenir : je perds alors mon centrage et ma mobilité.",
+    "intention": "Porte sur une jambe, allège l'autre",
+    "educatifs": [
+      "Virages sur le seul ski extérieur, pied intérieur levé, jambe d'appui toujours fléchie.",
+      "Javelot : ski intérieur levé, sa spatule croisée au-dessus du ski extérieur.",
+      "Virages en trace large : jambe extérieure longue mais souple, jambe intérieure repliée."
+    ]
+  },
+  {
+    "coeur": 6,
+    "principe": [
+      "Le mouvement vertical sert à créer le système d'allègement et de surpression.",
+      "Allègement dans la transition : tu es grand et léger, les skis changent de carre facilement.",
+      "Surpression dans la conduite : tu es plus bas, appuyé, et le ski se déforme.",
+      "Résister en flexion, c'est encore pousser : la poussée sur les appuis reste active, même si ta position paraît fixe.",
+      "Tu adaptes l'amplitude et le rythme à ta forme, à la neige, à ta vitesse, à la pente et à la courbe que tu veux."
+    ],
+    "erreurs": [
+      "La hauteur du corps ne change pas d'un virage à l'autre : ni allègement, ni surpression.",
+      "Le skieur est bas dans la conduite mais il subit : il s'affaisse au lieu de pousser.",
+      "L'extension part vers le haut et l'arrière : le poids recule dans la transition.",
+      "Le mouvement est toujours le même, quelles que soient la pente et la vitesse."
+    ],
+    "limites": [
+      "À certains moments de la courbe, trop de flexion ou trop d'extension perturbe ton centrage.",
+      "Un excès de l'un ou de l'autre peut aussi déplacer ta masse au mauvais endroit."
+    ],
+    "question": "Explique avec tes mots à quoi sert le mouvement vertical, et ce que veut dire « la résistance en flexion reste une poussée active ».",
+    "reference": "Le mouvement vertical crée un allègement dans la transition et une surpression dans la conduite. Quand je suis bas et que je résiste, je ne suis pas passif : je pousse sur mes appuis, même si on ne me voit pas bouger. Je dose l'amplitude et le rythme selon la pente, la neige, la vitesse et la courbe, sans excès de flexion ni d'extension, pour rester centré.",
+    "intention": "Grandis dans la transition, pousse dans la conduite",
+    "educatifs": [
+      "Virages avec un mouvement vertical exagéré, puis de plus en plus discret, en gardant le même effet sur le ski.",
+      "Calque ton souffle : inspire dans l'allègement, expire dans la surpression.",
+      "Même virage sur pente douce puis plus raide, en adaptant l'amplitude et le rythme."
+    ]
+  },
+  {
+    "coeur": 7,
+    "principe": [
+      "Un virage complet réunit tout : de l'angle et de la charge, au bon moment.",
+      "Transition : tu es grand et léger, c'est l'allègement.",
+      "Entrée : ta masse part vers l'intérieur avant la ligne de pente, puis tu charges ton pied extérieur.",
+      "Conduite : tu es bas et appuyé, une jambe porte, l'autre s'efface, et le ski se déforme.",
+      "Sortie : tu relâches la pression, tu te regrandis, et le virage suivant commence déjà."
+    ],
+    "erreurs": [
+      "La transition dure : le corps attend au-dessus des skis et l'entrée commence trop bas.",
+      "L'ordre est inversé : la charge arrive avant l'inclinaison, sur un ski encore à plat.",
+      "Tout l'appui arrive sous la porte, en fin de virage, et la sortie se fait en retard sur la suivante.",
+      "Le buste s'agite et les mains tombent : l'équilibre se refait à chaque virage."
+    ],
+    "limites": [
+      "Jambe d'appui complètement tendue dans la conduite : tu perds ton centrage et ta mobilité.",
+      "Trop d'extension dans la transition ou trop de flexion dans la conduite : ton centrage se dérègle."
+    ],
+    "question": "Raconte un virage complet avec tes mots, de la transition à la sortie : que fait ta masse, que fait ta charge, et dans quel ordre ?",
+    "reference": "Je sors du virage grand et léger, skis à plat : c'est l'allègement. Tout de suite, ma masse part vers l'intérieur du nouveau virage, avant la ligne de pente, skis encore en travers. Je charge alors volontairement mon pied extérieur, tibia sur la languette, et je conduis bas et appuyé pendant que ma jambe intérieure s'efface. Puis je relâche, je me regrandis, et je bascule déjà dans le suivant.",
+    "intention": "Bascule, charge, conduis, puis sors grand et léger",
+    "educatifs": [
+      "Un seul virage à la fois, très lent, en nommant chaque phase à voix haute, puis arrêt.",
+      "Trois virages enchaînés en gardant un seul point d'attention, différent à chaque passage.",
+      "Série filmée ou observée : compare ce que tu as senti à ce que l'on voit."
+    ]
+  },
+  {
+    "coeur": 8,
+    "principe": [
+      "En slalom, tout va plus vite, mais le geste reste le même : masse, puis charge, sur le pied extérieur.",
+      "Le rythme vient de la régularité : chaque virage commence dès que le précédent se termine.",
+      "Avec un petit rayon, la transition est courte : tu n'as pas le temps d'attendre au-dessus de tes skis.",
+      "Le pied extérieur se charge avant chaque piquet, à chaque porte, sans exception.",
+      "Un virage raté ne compte pas : ton regard est déjà sur la porte suivante."
+    ],
+    "erreurs": [
+      "Le rythme se casse après une porte ratée : les deux suivantes sont prises en retard.",
+      "Le regard reste sur le piquet qui arrive, au lieu de la porte d'après.",
+      "Les premiers virages sont chargés tôt, puis la charge arrive de plus en plus tard au fil de la série.",
+      "Le haut du corps se bat avec les piquets et les pieds ne travaillent plus."
+    ],
+    "limites": [],
+    "question": "Explique avec tes mots ce qui te permet de garder le rythme sur une série de portes de slalom.",
+    "reference": "Je garde le rythme parce que je répète le même geste à chaque porte : je bascule tôt, je charge mon pied extérieur avant le piquet, je ressors léger. Ma transition est courte et mon regard est toujours une porte plus loin. Si un virage part mal, je reviens sur mon pied extérieur et je repars sur la porte suivante.",
+    "intention": "Garde le rythme, pied extérieur à chaque porte",
+    "educatifs": [
+      "Virages courts dans un couloir étroit, en comptant à voix haute pour tenir la cadence.",
+      "Série de piquets courts : même rythme du premier au dernier, sans chercher la vitesse.",
+      "Virages courts sur le seul ski extérieur, pied intérieur levé à chaque changement."
+    ]
+  },
+  {
+    "coeur": 9,
+    "principe": [
+      "Le jour du test, tu ne changes rien : tu fais ce que tu as préparé, dans l'ordre que tu connais.",
+      "La reconnaissance sert à décider où commence chaque virage : regarde au-dessus de la porte, pas le piquet.",
+      "L'échauffement réveille tes chevilles et retrouve ton pied extérieur, sans chercher la performance.",
+      "Au portillon, une respiration lente, le regard sur la première porte, une seule consigne en tête.",
+      "Pendant les attentes, tu restes au chaud et dans ta bulle. Le temps suit le geste, pas l'inverse."
+    ],
+    "erreurs": [
+      "La reconnaissance est faite trop vite : les changements de pente et de rythme ne sont pas repérés.",
+      "Au départ, la tête est pleine de consignes et de calculs de temps.",
+      "Les premières portes sont skiées en retenue, et la manche ne démarre qu'au milieu du tracé.",
+      "Entre les deux manches, la première est rejouée en boucle au lieu d'être rangée."
+    ],
+    "limites": [],
+    "question": "Décris avec tes mots ta routine du jour de course, de la reconnaissance jusqu'au portillon.",
+    "reference": "Je reconnais le tracé lentement, en repérant les changements de pente et l'endroit où chaque virage commence. Je m'échauffe par quelques virages libres pour sentir mes chevilles et mon pied extérieur. Au portillon, je respire lentement, je regarde la première porte et je garde une seule consigne. Entre les manches, je reste au chaud et je garde ce qui a marché.",
+    "intention": "Regarde haut et charge tôt, porte après porte",
+    "educatifs": [
+      "Reconnaissance en dérapage : à chaque porte, montre du bâton l'endroit où ton virage commence.",
+      "Routine de portillon répétée à l'entraînement : placement, respiration lente, regard sur la première porte, départ.",
+      "Trois virages libres d'échauffement avec une seule attention : le pied extérieur chargé tôt."
+    ]
+  },
+  {
+    "coeur": 10,
+    "principe": [
+      "Un débrief sert à garder le meilleur et à transformer le reste en information.",
+      "Commence toujours par ce qui a marché : ce sont tes preuves, note-les.",
+      "Ce qui a moins bien marché se décrit comme un constat observable, sans jugement sur toi.",
+      "De chaque constat, tire une seule consigne positive pour la prochaine séance.",
+      "Une manche se débriefe une fois, puis elle se range."
+    ],
+    "erreurs": [
+      "Le débrief ne retient que les portes ratées.",
+      "Les constats deviennent des jugements : « je suis nul en raide » au lieu de « ma charge est arrivée tard dans le mur ».",
+      "La liste de choses à corriger est longue, et aucune n'est travaillée à la séance suivante.",
+      "Le temps affiché remplace l'analyse du geste."
+    ],
+    "limites": [],
+    "question": "Raconte avec tes mots ton meilleur passage du jour : qu'as-tu fait, à quel moment, et qu'as-tu senti sous ton pied extérieur ?",
+    "reference": "Je décris un passage précis : où j'étais, ce que ma masse a fait, quand ma charge est arrivée, ce que j'ai senti. C'est une preuve que je sais le faire. Pour le reste, je note un fait observable et j'en tire une seule consigne pour la prochaine fois.",
+    "intention": "Refais ton meilleur virage, encore une fois",
+    "educatifs": [
+      "Juste après la manche, note trois choses qui ont marché et une seule à travailler.",
+      "Regarde ta vidéo avec une seule question : où est mon poids au moment de la porte ?",
+      "À la séance suivante, commence par reproduire ton meilleur passage sur une pente facile."
+    ]
+  },
+  {
+    "coeur": 11,
+    "principe": [
+      "Avec les skis de géant, le geste est le même : de l'angle et de la charge, sur le pied extérieur.",
+      "Le rayon est plus grand : le virage dure plus longtemps et demande de la patience.",
+      "L'entrée se fait plus haut : ta masse part vers l'intérieur bien avant la porte.",
+      "La charge monte progressivement et la conduite dure : tu restes appuyé, en poussée active.",
+      "Tu laisses le ski finir sa courbe avant de relâcher."
+    ],
+    "erreurs": [
+      "Le rythme du slalom est gardé sur les grands skis : le virage est précipité et le ski pivote.",
+      "L'entrée commence à la hauteur de la porte : toute la courbe se fait en dessous.",
+      "La charge est mise d'un coup au lieu de monter progressivement.",
+      "La conduite est abandonnée trop tôt : le ski est remis à plat avant d'avoir fini son travail."
+    ],
+    "limites": [
+      "Une conduite longue donne envie de se bloquer : si ta jambe d'appui se tend complètement, tu perds ton centrage et ta mobilité.",
+      "Rester trop fléchi tout au long d'une grande courbe perturbe aussi ton centrage."
+    ],
+    "question": "Explique avec tes mots ce qui change, et ce qui ne change pas, quand tu passes des skis de slalom aux skis de géant.",
+    "reference": "Le geste ne change pas : je crée le déséquilibre par le transfert de masse, puis je charge mon pied extérieur. Ce qui change, c'est le temps : le rayon est plus grand, donc j'entre plus haut, je charge plus progressivement et je reste plus longtemps dans la conduite. Je dois être patient et laisser le ski finir sa courbe.",
+    "intention": "Entre haut et laisse durer la conduite",
+    "educatifs": [
+      "Grands virages coupés sur piste large, en comptant lentement pendant la conduite.",
+      "Tracé de géant ouvert sur pente moyenne : un repère posé au-dessus de chaque porte marque le début du virage.",
+      "Grands virages sur le seul ski extérieur, jambe d'appui fléchie du début à la fin."
+    ]
+  },
+  {
+    "coeur": 12,
+    "principe": [
+      "La vitesse ne change pas le geste : elle augmente la pression dans la conduite.",
+      "Plus tu vas vite, plus l'entrée doit être tôt : c'est elle qui te donne le contrôle.",
+      "Un ski chargé tôt tient. C'est la retenue qui le fait décrocher.",
+      "Accepter la vitesse, c'est rester sur l'avant, tibia sur la languette, et laisser le ski te porter.",
+      "La confiance se construit par paliers : une pente que tu maîtrises, puis un peu plus."
+    ],
+    "erreurs": [
+      "En pente raide, le poids recule et le tibia quitte la languette.",
+      "Les skis sont mis en travers pour freiner à chaque virage : la trace est large et dérapée.",
+      "Le corps se retient vers l'amont à l'entrée : la masse et la charge arrivent tard.",
+      "Le skieur se raidit sous la pression au lieu de pousser."
+    ],
+    "limites": [
+      "Quand la pression monte, la limite reste la même : dès que tu dois tendre complètement ta jambe d'appui pour résister, tu perds ton centrage et ta mobilité."
+    ],
+    "question": "Explique avec tes mots pourquoi charger tôt te donne plus de contrôle quand la pente est raide et que la vitesse monte.",
+    "reference": "Quand je charge tôt, mon ski se déforme dès le haut du virage et il tient : c'est lui qui règle ma trajectoire et ma vitesse. Si je me retiens, mon poids recule, mon ski perd l'appui et il dérape. Dans le raide, la solution est donc d'aller vers l'avant et vers l'intérieur plus tôt, pas d'attendre.",
+    "intention": "Laisse filer tes skis, pied extérieur chargé",
+    "educatifs": [
+      "Même série de virages sur des pentes de plus en plus raides, sans changer le geste.",
+      "Schuss court sur pente sûre, puis trois virages coupés sans freiner avant.",
+      "Dans le raide, un seul virage à la fois, avec arrêt : entrée tôt, pied extérieur, languette."
+    ]
+  },
+  {
+    "coeur": 13,
+    "principe": [
+      "Une manche se skie porte après porte : ton attention reste sur le virage en cours et sur la porte suivante.",
+      "Tu pars avec une seule consigne, celle qui te fait bien skier.",
+      "Les premières portes donnent le ton : entre dedans tout de suite, sans tour de chauffe.",
+      "Si un virage part mal, tu reviens sur ton pied extérieur, et la porte d'après se prend plus haut.",
+      "Le temps est une conséquence. Ton travail, c'est le geste, jusqu'à la ligne."
+    ],
+    "erreurs": [
+      "Le chrono occupe la tête pendant la manche, et le geste se crispe.",
+      "Une faute en haut du tracé est encore dans la tête dix portes plus bas.",
+      "L'engagement baisse dans le raide, là où il en faut le plus.",
+      "Les dernières portes sont relâchées avant la ligne d'arrivée."
+    ],
+    "limites": [],
+    "question": "Raconte ta manche avec tes mots, du portillon à la ligne : quelle est ta consigne, et que fais-tu si un virage part mal ?",
+    "reference": "Au portillon, je respire, je regarde la première porte et je pars avec une seule consigne : mon pied extérieur, tôt. Je skie porte après porte, le regard toujours une porte plus loin. Si un virage part mal, je reprends mon appui extérieur et j'entre plus haut dans le suivant. Je skie jusqu'après la ligne.",
+    "intention": "Skie ton geste, une porte à la fois",
+    "educatifs": [
+      "Manche complète à l'entraînement avec ta routine de portillon, comme le jour du test.",
+      "Visualisation du tracé de haut en bas, yeux fermés, juste après la reconnaissance.",
+      "Manche d'entraînement avec une faute volontaire en haut : reviens dans le rythme dès la porte suivante."
+    ]
+  },
+  {
+    "coeur": 14,
+    "principe": [
+      "La veille, le travail est fait : il ne reste rien à apprendre, seulement à être prêt.",
+      "Prépare ton matériel et ton sac tôt dans la soirée, pour ne plus y penser.",
+      "Une seule manche revécue dans ta tête, lentement, réussie. Puis tu lâches.",
+      "Une respiration lente, avec une expiration plus longue que l'inspiration, aide ton corps à se poser.",
+      "Une nuit moyenne ne change rien à ce que ton corps sait faire."
+    ],
+    "erreurs": [
+      "La technique est encore retravaillée la veille, avec de nouvelles consignes.",
+      "Le matériel est préparé au dernier moment, tard le soir ou le matin même.",
+      "La manche est rejouée en boucle dans le lit, avec des calculs de temps."
+    ],
+    "limites": [],
+    "question": "Explique avec tes mots ce qui est déjà prêt pour demain, et la seule consigne que tu emportes au départ.",
+    "reference": "Mon corps est prêt, mon matériel est prêt, ma préparation est faite. Demain, je n'ai rien à inventer : je refais le geste que je connais. J'emporte une seule consigne, mon pied extérieur chargé tôt, et je laisse le reste se faire.",
+    "intention": "Skie léger aujourd'hui, garde ton énergie pour demain",
+    "educatifs": [
+      "Quelques virages libres et faciles, puis arrêt sur une bonne sensation.",
+      "Sac et matériel préparés avec une liste, cochée une fois pour toutes.",
+      "Au coucher, quelques respirations lentes : inspire par le nez, expire plus longuement par la bouche."
+    ]
+  }
+]

@@ -1,0 +1,57 @@
+{
+  "phases": [
+    {
+      "id": "transition",
+      "nom": "Transition",
+      "resume": "Tu es grand et léger, tes skis repassent à plat sous toi : c'est court, et le virage suivant se prépare déjà."
+    },
+    {
+      "id": "entree",
+      "nom": "Entrée",
+      "resume": "Ta masse part vers l'intérieur avant la ligne de pente, puis tu charges volontairement ton pied extérieur, avant la porte."
+    },
+    {
+      "id": "conduite",
+      "nom": "Conduite",
+      "resume": "Tu es bas et appuyé, une jambe porte, l'autre s'efface, et ton ski déformé dessine la courbe."
+    },
+    {
+      "id": "sortie",
+      "nom": "Sortie",
+      "resume": "Tu relâches la pression, ton corps revient au-dessus de tes skis et tu te regrandis vers le virage suivant."
+    }
+  ],
+  "dimensions": [
+    { "id": "masse", "nom": "Masse" },
+    { "id": "charge", "nom": "Charge" },
+    { "id": "angle", "nom": "Angle de carre" },
+    { "id": "vertical", "nom": "Mouvement vertical" }
+  ],
+  "cases": {
+    "transition": {
+      "masse": "Ton corps repasse au-dessus de tes skis et continue son chemin vers l'aval. Il ne s'arrête pas : il traverse.",
+      "charge": "Tes deux pieds sont légers un court instant. Le poids quitte l'ancien pied extérieur et se prépare à passer sur le nouveau.",
+      "angle": "Tes skis reviennent à plat, puis changent de carre. Tes chevilles et tes genoux lancent déjà la nouvelle prise de carre.",
+      "vertical": "C'est l'allègement : tu es grand, sans te jeter vers le haut ni vers l'arrière. Ton tibia reste au contact de la languette."
+    },
+    "entree": {
+      "masse": "Ton corps part vers l'intérieur du nouveau virage, avant la ligne de pente, skis encore en travers. C'est le transfert de masse : tu crées le déséquilibre.",
+      "charge": "Tu charges volontairement ton pied extérieur, tôt, avant la porte. Appui languette : la pression va vers l'avant du ski, et ton pied intérieur s'allège.",
+      "angle": "L'angle de prise de carre s'installe en haut du virage, par l'inclinaison et par tes chevilles et tes genoux. Tout ton corps accompagne le sens du virage.",
+      "vertical": "Tu commences à descendre sur tes appuis. La pression monte progressivement, sans à-coup."
+    },
+    "conduite": {
+      "masse": "Ton corps est incliné à l'intérieur de la courbe, en équilibre sur ton pied extérieur. Ton buste reste calme, tes mains devant.",
+      "charge": "Ton pied extérieur porte l'essentiel, parfois tout. Ta jambe intérieure, repliée, s'adapte. Ta jambe d'appui reste capable de fléchir, jamais verrouillée tendue.",
+      "angle": "L'angle est à son maximum et, combiné à la pression, il déforme le ski. C'est le ski courbé qui dessine le virage.",
+      "vertical": "C'est la surpression : tu es bas et appuyé. Ta résistance en flexion reste une poussée active sur tes appuis, même si ta position paraît fixe."
+    },
+    "sortie": {
+      "masse": "Ton corps quitte l'intérieur de la courbe et revient vers tes skis. Il est déjà en route vers le virage suivant.",
+      "charge": "Tu relâches progressivement la charge du pied extérieur. Tes deux pieds redeviennent disponibles pour le changement d'appui.",
+      "angle": "L'angle de prise de carre diminue. Tes skis se remettent peu à peu à plat, sans déraper.",
+      "vertical": "Tu te regrandis : la surpression laisse place à l'allègement. Ni trop d'extension, ni trop tôt, pour rester centré."
+    }
+  },
+  "note": "Le découpage en quatre phases n'est pas tiré des fiches Ski-Perf : à valider avec tes entraîneurs."
+}
