@@ -81,3 +81,39 @@ export function seanceDuJour(date, dates) {
   if (c === 1) return { ...base, coeur: 14 };
   return { ...base, coeur: 13 };
 }
+
+export const PALIERS = ['verte large', 'bleue', 'rouge', 'rouge raide', 'noire', 'pente du CTT'];
+export const PALIER_MAX = PALIERS.length;
+export const SEUIL_PEUR = 3;
+
+export function coeurDependPalier(coeur) {
+  return Number.isInteger(coeur) && coeur >= 1 && coeur <= 8;
+}
+
+/** Palier dans lequel se déroule la séance (null si sans objet). */
+export function palierPour(coeur, palierAtteint) {
+  if (coeurDependPalier(coeur)) return palierAtteint;
+  if ([9, 11, 12, 13].includes(coeur)) return PALIER_MAX;
+  return null;
+}
+
+/** Palier après prise en compte de l'historique (montée uniquement ; redescente manuelle ailleurs). */
+export function nouveauPalier(palier, seances) {
+  const valables = seances.filter(
+    (x) => x.statut === 'complete' && x.palier === palier && coeurDependPalier(x.coeur),
+  );
+  if (valables.length < 2) return palier;
+  const [a, b] = valables.slice(-2);
+  if (a.peurApres <= SEUIL_PEUR && b.peurApres <= SEUIL_PEUR) return Math.min(palier + 1, PALIER_MAX);
+  return palier;
+}
+
+export function inductionDu(date, dates) {
+  return Math.abs(diffJours(dates.debut, date)) % 2 === 0 ? 'A' : 'B';
+}
+
+export function fichierSeance(coeur, palier, induction) {
+  if (coeur === null) return 'capsule.mp3';
+  const nn = String(coeur).padStart(2, '0');
+  return coeurDependPalier(coeur) ? `c${nn}_p${palier}_${induction}.mp3` : `c${nn}_${induction}.mp3`;
+}
