@@ -5,9 +5,11 @@ import { esc } from './vue.js';
 import * as lancement from './ecrans/lancement.js';
 import * as accueil from './ecrans/accueil.js';
 import * as seance from './ecrans/seance.js';
+import * as preuves from './ecrans/preuves.js';
+import * as reglages from './ecrans/reglages.js';
 import { lireEnCours, ecrireEnCours } from './lecteur.js';
 
-const ECRANS = { accueil, seance };
+const ECRANS = { accueil, seance, preuves, reglages };
 
 const store = (() => {
   try { return globalThis.localStorage; } catch { return undefined; }
