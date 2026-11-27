@@ -7,6 +7,12 @@ function versUTC(iso) {
   return Date.UTC(a, m - 1, j);
 }
 
+/** Date locale du jour au format AAAA-MM-JJ (pas UTC). */
+export function aujourdhuiLocal(date = new Date()) {
+  const p = (n) => String(n).padStart(2, '0');
+  return `${date.getFullYear()}-${p(date.getMonth() + 1)}-${p(date.getDate())}`;
+}
+
 export function ajouterJours(iso, n) {
   return new Date(versUTC(iso) + n * JOUR_MS).toISOString().slice(0, 10);
 }
@@ -22,7 +28,9 @@ const RE_ISO = /^\d{4}-\d{2}-\d{2}$/;
 export function validerDates(dates) {
   const erreurs = [];
   for (const cle of ['debut', 'repetition', 'ctt']) {
-    if (!dates || !RE_ISO.test(dates[cle] ?? '')) erreurs.push(`Date « ${cle} » manquante ou invalide`);
+    const d = dates?.[cle] ?? '';
+    // la date doit exister au calendrier (pas de 30 février)
+    if (!RE_ISO.test(d) || ajouterJours(d, 0) !== d) erreurs.push(`Date « ${cle} » manquante ou invalide`);
   }
   if (erreurs.length) return erreurs;
   if (diffJours(dates.debut, dates.repetition) < 1) erreurs.push('La répétition doit être après la date de début');
@@ -56,7 +64,7 @@ export function seanceDuJour(date, dates) {
     if (jour === 6) return { ...base, libre: true };
     if (semaine < 2) return { ...base, coeur: jour + 1 };
     const k = (semaine - 2) * 6 + jour;
-    return { ...base, coeur: (k % 8) + 1 };
+    return { ...base, coeur: ((k + 6) % 8) + 1 };
   }
 
   if (phase === 2) {
@@ -97,14 +105,20 @@ export function palierPour(coeur, palierAtteint) {
   return null;
 }
 
-/** Palier après prise en compte de l'historique (montée uniquement ; redescente manuelle ailleurs). */
+/**
+ * Palier après prise en compte de l'historique (montée uniquement ; redescente manuelle ailleurs).
+ * Ne compte que les séances postérieures à la dernière séance faite à un palier supérieur.
+ */
 export function nouveauPalier(palier, seances) {
-  const valables = seances.filter(
-    (x) => x.statut === 'complete' && x.palier === palier && coeurDependPalier(x.coeur),
-  );
+  // copie triée par date ISO (tri stable ; date absente = '', l'ordre du tableau est alors conservé)
+  const triees = [...seances].sort((x, y) => (x.date ?? '').localeCompare(y.date ?? ''));
+  const faite = (x) => x.statut === 'complete' && coeurDependPalier(x.coeur);
+  let debut = 0;
+  triees.forEach((x, i) => { if (faite(x) && x.palier > palier) debut = i + 1; });
+  const valables = triees.slice(debut).filter((x) => faite(x) && x.palier === palier);
   if (valables.length < 2) return palier;
-  const [a, b] = valables.slice(-2);
-  if (a.peurApres <= SEUIL_PEUR && b.peurApres <= SEUIL_PEUR) return Math.min(palier + 1, PALIER_MAX);
+  const calme = (x) => Number.isFinite(x.peurApres) && x.peurApres <= SEUIL_PEUR;
+  if (valables.slice(-2).every(calme)) return Math.min(palier + 1, PALIER_MAX);
   return palier;
 }
 
@@ -114,6 +128,9 @@ export function inductionDu(date, dates) {
 
 export function fichierSeance(coeur, palier, induction) {
   if (coeur === null) return 'capsule.mp3';
+  if (coeurDependPalier(coeur) && !(Number.isInteger(palier) && palier >= 1 && palier <= PALIER_MAX)) {
+    throw new Error(`Palier invalide pour le cœur ${coeur} : ${palier}`);
+  }
   const nn = String(coeur).padStart(2, '0');
   return coeurDependPalier(coeur) ? `c${nn}_p${palier}_${induction}.mp3` : `c${nn}_${induction}.mp3`;
 }
