@@ -143,3 +143,6 @@ main > a.bouton { margin-bottom: 4px; }
                       background: var(--ciel); border-radius: 14px; }
 .educatifs-perso li span { flex: 1 1 auto; min-width: 0; }
 .educatifs-perso .lien { flex: none; margin: 0; padding: 10px 8px; }
+
+/* titre ciblé après un changement d'écran : pas de cadre de focus */
+main h2[tabindex="-1"]:focus { outline: none; }
