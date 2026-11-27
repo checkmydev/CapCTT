@@ -64,6 +64,7 @@ function vueLecture(ctx, enCours) {
     <section class="carte forte">
       <h2>${esc(enCours.coeur)}. ${esc(titre(ctx, enCours.coeur))}</h2>
       <p>Installe-toi, ferme les yeux. Tu peux verrouiller ton téléphone : la séance continue.</p>
+      <div class="souffle" aria-hidden="true"></div>
       <progress id="progression" max="1" value="0"></progress>
       <button class="bouton secondaire" id="arreter">Arrêter la séance</button>
     </section>`;
