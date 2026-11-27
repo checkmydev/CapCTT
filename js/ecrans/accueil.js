@@ -2,6 +2,7 @@ import { esc } from '../vue.js';
 import { lireEnCours } from '../lecteur.js';
 import { PALIERS, diffJours } from '../programme.js';
 import { seanceProposee, quotidienDu, enregistrerQuotidien } from '../etat.js';
+import { ficheDe, premierePhrase } from '../contenu.js';
 
 const PHASES = ['Hors programme', 'Phase 1 · Intégrer le geste', 'Phase 2 · Répétition', 'Phase 3 · Grand rayon', 'Phase 4 · Affûtage'];
 
@@ -97,10 +98,24 @@ function carteSeance(ctx, s) {
       <h2>Séance du jour</h2>
       <p class="titre-seance" data-test="titre-seance">${esc(s.coeur)}. ${esc(titre)}</p>
       ${s.palier ? `<p>Pente : ${esc(PALIERS[s.palier - 1])}</p>` : ''}
+      ${encartFiche(ctx, s.coeur)}
       ${dispo
         ? `<p class="petit">${esc(Math.round(dispo.duree / 60))} min</p><a class="bouton" href="#/seance/${esc(s.coeur)}">Écouter</a>`
         : `<p class="avertissement" data-test="indisponible">Cette séance n'est pas encore disponible.</p>`}
     </section>`;
+}
+
+// Comprendre d'abord : l'idée centrale de la fiche du jour, avant d'écouter la séance.
+function encartFiche(ctx, coeur) {
+  const fiche = ficheDe(ctx.fiches, coeur);
+  if (!fiche) return '';
+  const phrase = premierePhrase(fiche.principe[0]);
+  return `
+      <div class="encart" data-test="a-comprendre">
+        <h3>À comprendre avant d'écouter</h3>
+        ${phrase ? `<p>${esc(phrase)}</p>` : ''}
+        <a data-test="fiche-du-jour" href="#/comprendre/${esc(coeur)}">Lire la fiche</a>
+      </div>`;
 }
 
 export function brancher(racine, ctx) {

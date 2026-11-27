@@ -5,13 +5,15 @@ import { esc } from './vue.js';
 import * as lancement from './ecrans/lancement.js';
 import * as accueil from './ecrans/accueil.js';
 import * as seance from './ecrans/seance.js';
+import * as comprendre from './ecrans/comprendre.js';
 import * as preuves from './ecrans/preuves.js';
 import * as reglages from './ecrans/reglages.js';
 import { lireEnCours, ecrireEnCours } from './lecteur.js';
 import { aPrecharger } from './etat.js';
 import { modeInstallation, estInstallee } from './installation.js';
+import { normaliserVirage } from './contenu.js';
 
-const ECRANS = { accueil, seance, preuves, reglages };
+const ECRANS = { accueil, seance, comprendre, preuves, reglages };
 
 const store = (() => {
   try { return globalThis.localStorage; } catch { return undefined; }
@@ -56,6 +58,8 @@ const ctx = {
   etat: stockage.charger(),
   catalogue: [],
   coeurs: [],
+  fiches: [], // fiches « comprendre » (vide si fiches.json est absent)
+  virage: null, // schéma du virage (null si virage.json est absent ou inutilisable)
   message: null,
   lectureActive: false,
   audio: document.getElementById('lecteur'),
@@ -129,12 +133,16 @@ function rendre() {
   for (const a of document.querySelectorAll('nav a')) a.classList.toggle('actif', a.getAttribute('href') === `#/${nom}`);
 }
 
-async function chargerJSON(url, defaut) {
+// Charge un contenu JSON : un tableau par défaut, un objet si `objet` est vrai ; `defaut` dans tous les autres cas.
+async function chargerJSON(url, defaut, objet = false) {
   try {
     const r = await fetch(url, { cache: 'no-cache' });
     if (!r.ok) return defaut;
     const donnees = await r.json();
-    return Array.isArray(donnees) ? donnees : defaut;
+    const attendu = objet
+      ? donnees !== null && typeof donnees === 'object' && !Array.isArray(donnees)
+      : Array.isArray(donnees);
+    return attendu ? donnees : defaut;
   } catch {
     return defaut;
   }
@@ -180,10 +188,14 @@ function enregistrerServiceWorker() {
 }
 
 async function demarrer() {
-  [ctx.catalogue, ctx.coeurs] = await Promise.all([
+  let virage;
+  [ctx.catalogue, ctx.coeurs, ctx.fiches, virage] = await Promise.all([
     chargerJSON('contenu/seances.json', []),
     chargerJSON('contenu/coeurs.json', []),
+    chargerJSON('contenu/fiches.json', []),
+    chargerJSON('contenu/virage.json', null, true),
   ]);
+  ctx.virage = normaliserVirage(virage);
   if (ctx.etat.dates && lireEnCours(store)) history.replaceState(null, '', '#/seance/notes');
   derniereRoute = location.hash;
   window.addEventListener('hashchange', rendre);

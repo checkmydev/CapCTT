@@ -69,3 +69,17 @@ export function aPrecharger(etat, jour, n = 3) {
   }
   return fichiers;
 }
+
+/** Ajoute une explication écrite par le skieur pour une fiche (texte vide ou fiche invalide : état inchangé). */
+export function ajouterExplication(etat, fiche, texte, date) {
+  const t = String(texte ?? '').trim();
+  if (!t || !Number.isInteger(fiche) || fiche < 1 || fiche > 14) return etat;
+  return { ...etat, explications: [...etat.explications, { date, fiche, texte: t }] };
+}
+
+/** Explications d'une fiche, la plus récente d'abord. */
+export function explicationsDe(etat, fiche) {
+  return etat.explications
+    .filter((x) => x.fiche === fiche && typeof x.texte === 'string' && x.texte.trim() !== '')
+    .reverse();
+}
