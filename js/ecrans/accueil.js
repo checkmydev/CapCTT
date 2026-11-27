@@ -12,9 +12,9 @@ export function html(ctx) {
   const q = quotidienDu(etat, jour);
   return `
     <section class="bandeau">
-      <p class="compteur"><strong data-test="jours-ctt">J-${diffJours(jour, etat.dates.ctt)}</strong> avant le CTT</p>
+      <p class="compteur"><strong data-test="jours-ctt">J-${esc(diffJours(jour, etat.dates.ctt))}</strong> avant le CTT</p>
       <p>${esc(PHASES[s.phase])} · pente : ${esc(PALIERS[etat.palier - 1])}</p>
-      <p class="petit">${completes} séance(s) faite(s) · <span data-test="nb-preuves">${etat.preuves.length}</span> preuve(s)</p>
+      <p class="petit">${esc(completes)} séance(s) faite(s) · <span data-test="nb-preuves">${esc(etat.preuves.length)}</span> preuve(s)</p>
     </section>
     ${carteSeance(ctx, s)}
     <section class="carte">
@@ -24,14 +24,14 @@ export function html(ctx) {
     </section>
     <section class="carte">
       <h2>Choisir une autre séance</h2>
-      <select id="choix-coeur">${ctx.coeurs.map((c) => `<option value="${c.coeur}">${c.coeur}. ${esc(c.titre)}</option>`).join('')}</select>
+      <select id="choix-coeur">${ctx.coeurs.map((c) => `<option value="${esc(c.coeur)}">${esc(c.coeur)}. ${esc(c.titre)}</option>`).join('')}</select>
       <button class="bouton secondaire" id="aller-choix">Ouvrir</button>
     </section>
     <section class="carte">
       <h2>Ma routine du jour</h2>
       <label class="case"><input type="checkbox" id="q-mobilite"${q.mobilite ? ' checked' : ''}> Mobilité faite</label>
       <label class="case"><input type="checkbox" id="q-respiration"${q.respiration ? ' checked' : ''}> Respiration faite</label>
-      <label>Sommeil de la nuit (heures) <input type="number" id="q-sommeil" min="0" max="14" step="0.5" value="${q.sommeil ?? ''}"></label>
+      <label>Sommeil de la nuit (heures) <input type="number" id="q-sommeil" min="0" max="14" step="0.5" value="${esc(q.sommeil)}"></label>
     </section>`;
 }
 
@@ -44,10 +44,10 @@ function carteSeance(ctx, s) {
   return `
     <section class="carte forte">
       <h2>Séance du jour</h2>
-      <p class="titre-seance" data-test="titre-seance">${s.coeur}. ${esc(titre)}</p>
+      <p class="titre-seance" data-test="titre-seance">${esc(s.coeur)}. ${esc(titre)}</p>
       ${s.palier ? `<p>Pente : ${esc(PALIERS[s.palier - 1])}</p>` : ''}
       ${dispo
-        ? `<p class="petit">${Math.round(dispo.duree / 60)} min</p><a class="bouton" href="#/seance/${s.coeur}">Écouter</a>`
+        ? `<p class="petit">${esc(Math.round(dispo.duree / 60))} min</p><a class="bouton" href="#/seance/${esc(s.coeur)}">Écouter</a>`
         : `<p class="avertissement" data-test="indisponible">Cette séance n'est pas encore disponible.</p>`}
     </section>`;
 }

@@ -15,7 +15,7 @@ export function html(ctx) {
     </section>
     <section class="carte">
       <h2>Palier de pente</h2>
-      <p data-test="palier">Palier ${e.palier} : ${esc(PALIERS[e.palier - 1])}</p>
+      <p data-test="palier">Palier ${esc(e.palier)} : ${esc(PALIERS[e.palier - 1])}</p>
       <p class="petit">Tu montes tout seul après deux séances complètes avec une peur de 3 ou moins. Tu peux redescendre quand tu veux.</p>
       <button class="bouton secondaire" id="redescendre"${e.palier <= 1 ? ' disabled' : ''}>Redescendre d'un palier</button>
     </section>

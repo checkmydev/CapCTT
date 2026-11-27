@@ -51,7 +51,7 @@ function vueAvant(ctx, coeur) {
     : `<section class="carte"><p class="avertissement" data-test="indisponible">Cette séance n'est pas encore disponible.</p>${retour}</section>`;
   return `
     <section class="carte forte">
-      <h2 data-test="titre-seance">${coeur}. ${esc(titre(ctx, coeur))}</h2>
+      <h2 data-test="titre-seance">${esc(coeur)}. ${esc(titre(ctx, coeur))}</h2>
       ${s.palier ? `<p>Pente : ${esc(PALIERS[s.palier - 1])}</p>` : ''}
       <p class="petit">${esc(PRUDENCE)}</p>
     </section>
@@ -62,7 +62,7 @@ function vueAvant(ctx, coeur) {
 function vueLecture(ctx, enCours) {
   return `
     <section class="carte forte">
-      <h2>${enCours.coeur}. ${esc(titre(ctx, enCours.coeur))}</h2>
+      <h2>${esc(enCours.coeur)}. ${esc(titre(ctx, enCours.coeur))}</h2>
       <p>Installe-toi, ferme les yeux. Tu peux verrouiller ton téléphone : la séance continue.</p>
       <progress id="progression" max="1" value="0"></progress>
       <button class="bouton secondaire" id="arreter">Arrêter la séance</button>
@@ -74,7 +74,7 @@ function vueNotes(ctx, enCours) {
   return `
     <section class="carte forte">
       <h2>Après la séance</h2>
-      <p>${enCours.coeur}. ${esc(titre(ctx, enCours.coeur))}</p>
+      <p>${esc(enCours.coeur)}. ${esc(titre(ctx, enCours.coeur))}</p>
       ${partielle ? `<p class="avertissement" data-test="partielle">Séance interrompue : elle sera notée comme partielle et ne comptera pas pour ta progression de pente.</p>` : ''}
     </section>
     <section class="carte">

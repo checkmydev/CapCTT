@@ -11,7 +11,7 @@ export function html(ctx) {
       <button class="bouton" id="ajouter">Ajouter</button>
     </section>
     <section class="carte">
-      <h2>${liste.length} preuve(s)</h2>
+      <h2>${esc(liste.length)} preuve(s)</h2>
       <ul class="preuves" data-test="liste-preuves">
         ${liste.map((p) => `<li><span class="petit">${esc(dateFr(p.date.slice(0, 10)))}</span><br>${esc(p.texte)}</li>`).join('')}
       </ul>

@@ -13,7 +13,7 @@ export function dateFr(jour) {
 export function echelle(nom, min, max, valeur, legendeMin, legendeMax) {
   let h = `<div class="echelle" role="radiogroup">`;
   for (let v = min; v <= max; v++) {
-    h += `<label><input type="radio" name="${esc(nom)}" value="${v}"${valeur === v ? ' checked' : ''}><span>${v}</span></label>`;
+    h += `<label><input type="radio" name="${esc(nom)}" value="${esc(v)}"${valeur === v ? ' checked' : ''}><span>${esc(v)}</span></label>`;
   }
   return `${h}</div><div class="legende"><span>${esc(legendeMin)}</span><span>${esc(legendeMax)}</span></div>`;
 }

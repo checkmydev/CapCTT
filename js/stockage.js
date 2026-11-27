@@ -12,6 +12,25 @@ export function etatVide() {
   };
 }
 
+const estChaine = (v) => typeof v === 'string';
+// date facultative : si présente, elle doit être une chaîne
+const dateFacultative = (o) => (o.date === undefined || estChaine(o.date) ? o : null);
+const VALIDATEURS = {
+  seances: (o) => (estChaine(o.date) ? o : null),
+  preuves: (o) => (estChaine(o.date) && estChaine(o.texte) && o.texte.trim() !== '' ? o : null),
+  quotidien: (o) => (estChaine(o.date) && /^\d{4}-\d{2}-\d{2}$/.test(o.date)
+    ? {
+      ...o,
+      mobilite: o.mobilite === true,
+      respiration: o.respiration === true,
+      sommeil: typeof o.sommeil === 'number' && Number.isFinite(o.sommeil) ? o.sommeil : null,
+    }
+    : null),
+  explications: dateFacultative,
+  neige: dateFacultative,
+  educatifsPerso: dateFacultative,
+};
+
 function normaliser(brut) {
   if (!brut || typeof brut !== 'object' || brut.version !== VERSION) throw new Error('Format non reconnu');
   const etat = etatVide();
@@ -22,9 +41,10 @@ function normaliser(brut) {
   etat.palier = Number.isInteger(palier) && palier >= 1 && palier <= 6 ? palier : 1;
   // date du dernier changement de palier : chaîne non vide, sinon null
   etat.palierDepuis = typeof brut.palierDepuis === 'string' && brut.palierDepuis.trim() !== '' ? brut.palierDepuis : null;
-  // listes : seulement des objets non nuls
+  // listes : seulement des objets non nuls, puis validation propre à chaque liste
   for (const cle of LISTES) {
-    etat[cle] = Array.isArray(brut[cle]) ? brut[cle].filter((x) => x !== null && typeof x === 'object' && !Array.isArray(x)) : [];
+    const objets = Array.isArray(brut[cle]) ? brut[cle].filter((x) => x !== null && typeof x === 'object' && !Array.isArray(x)) : [];
+    etat[cle] = VALIDATEURS[cle] ? objets.map(VALIDATEURS[cle]).filter((x) => x !== null) : objets;
   }
   return etat;
 }
