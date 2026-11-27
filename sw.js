@@ -1,21 +1,30 @@
 // Service worker de Cap CTT : coquille hors ligne et séances audio préchargées.
-const VERSION = 'capctt-v3'; // à incrémenter à chaque déploiement
+const VERSION = 'capctt-v4'; // à incrémenter à chaque déploiement
 const AUDIO = 'capctt-audio';
 const COQUILLE = [
   './', './index.html', './styles.css', './manifest.webmanifest',
   './js/app.js', './js/programme.js', './js/stockage.js', './js/etat.js', './js/lecteur.js', './js/vue.js', './js/installation.js',
+  './js/contenu.js',
   './js/ecrans/lancement.js', './js/ecrans/accueil.js', './js/ecrans/seance.js',
   './js/ecrans/preuves.js', './js/ecrans/reglages.js',
+  './js/ecrans/comprendre.js', './js/ecrans/neige.js',
   './contenu/seances.json', './contenu/coeurs.json',
   './icones/icone-192.png', './icones/icone-512.png',
   './polices/nunito-latin.woff2', './polices/nunito-latin-ext.woff2',
 ];
 
+// Contenus qui peuvent manquer : mis en cache à part, pour ne pas faire échouer l'installation.
+const FACULTATIFS = ['./contenu/fiches.json', './contenu/virage.json'];
+
 const absolue = (chemin) => new URL(chemin, self.registration.scope).href;
 
 self.addEventListener('install', (e) => {
   e.waitUntil((async () => {
-    await (await caches.open(VERSION)).addAll(COQUILLE);
+    const coquille = await caches.open(VERSION);
+    await coquille.addAll(COQUILLE);
+    for (const fichier of FACULTATIFS) {
+      try { await coquille.add(fichier); } catch { /* fichier absent : l'app reste utilisable sans */ }
+    }
     const audio = await caches.open(AUDIO);
     const capsule = absolue('audio/capsule.mp3');
     if (!(await audio.match(capsule))) {
