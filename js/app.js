@@ -9,6 +9,7 @@ import * as preuves from './ecrans/preuves.js';
 import * as reglages from './ecrans/reglages.js';
 import { lireEnCours, ecrireEnCours } from './lecteur.js';
 import { aPrecharger } from './etat.js';
+import { modeInstallation, estInstallee } from './installation.js';
 
 const ECRANS = { accueil, seance, preuves, reglages };
 
@@ -18,7 +19,26 @@ const store = (() => {
 const stockage = creerStockage(store);
 const parametres = new URLSearchParams(location.search);
 
+const CLE_INSTALLATION = 'capctt.installationMasquee';
+
+function installationMasquee() {
+  try { return Boolean(store?.getItem(CLE_INSTALLATION)); } catch { return false; }
+}
+
 const ctx = {
+  invitationInstallation: null,
+  modeInstallation: () => modeInstallation({
+    standalone: estInstallee(),
+    userAgent: navigator.userAgent,
+    tactile: navigator.maxTouchPoints > 1,
+    invitationDisponible: Boolean(ctx.invitationInstallation),
+    masquee: installationMasquee(),
+  }),
+  masquerInstallation() {
+    try { store?.setItem(CLE_INSTALLATION, '1'); } catch { /* préférence non enregistrée */ }
+    ctx.invitationInstallation = null;
+    rendre();
+  },
   store,
   stockage,
   etat: stockage.charger(),
@@ -126,6 +146,17 @@ ctx.audio.addEventListener('error', () => {
   ecrireEnCours(store, null);
   ctx.message = 'Impossible de lire la séance. Vérifie ta connexion, ou choisis une séance déjà téléchargée.';
   ctx.aller('#/accueil');
+});
+
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  ctx.invitationInstallation = e;
+  if (route().nom === 'accueil') rendre();
+});
+
+window.addEventListener('appinstalled', () => {
+  ctx.invitationInstallation = null;
+  if (route().nom === 'accueil') rendre();
 });
 
 function enregistrerServiceWorker() {

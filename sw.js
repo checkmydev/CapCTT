@@ -1,9 +1,9 @@
 // Service worker de Cap CTT : coquille hors ligne et séances audio préchargées.
-const VERSION = 'capctt-v2'; // à incrémenter à chaque déploiement
+const VERSION = 'capctt-v3'; // à incrémenter à chaque déploiement
 const AUDIO = 'capctt-audio';
 const COQUILLE = [
   './', './index.html', './styles.css', './manifest.webmanifest',
-  './js/app.js', './js/programme.js', './js/stockage.js', './js/etat.js', './js/lecteur.js', './js/vue.js',
+  './js/app.js', './js/programme.js', './js/stockage.js', './js/etat.js', './js/lecteur.js', './js/vue.js', './js/installation.js',
   './js/ecrans/lancement.js', './js/ecrans/accueil.js', './js/ecrans/seance.js',
   './js/ecrans/preuves.js', './js/ecrans/reglages.js',
   './contenu/seances.json', './contenu/coeurs.json',

@@ -17,6 +17,7 @@ export function html(ctx) {
       <p>${esc(PHASES[s.phase])} · pente : ${esc(PALIERS[etat.palier - 1])}</p>
       <p class="petit">${esc(completes)} séance(s) faite(s) · <span data-test="nb-preuves">${esc(etat.preuves.length)}</span> preuve(s)</p>
     </section>
+    ${carteInstaller(ctx)}
     ${carteEnCours(ctx)}
     ${carteSeance(ctx, s)}
     <section class="carte">
@@ -34,6 +35,32 @@ export function html(ctx) {
       <label class="case"><input type="checkbox" id="q-mobilite"${q.mobilite ? ' checked' : ''}> Mobilité faite</label>
       <label class="case"><input type="checkbox" id="q-respiration"${q.respiration ? ' checked' : ''}> Respiration faite</label>
       <label>Sommeil de la nuit (heures) <input type="number" id="q-sommeil" min="0" max="14" step="0.5" value="${esc(q.sommeil)}"></label>
+    </section>`;
+}
+
+function carteInstaller(ctx) {
+  const mode = ctx.modeInstallation?.() ?? 'aucun';
+  if (mode === 'aucun') return '';
+  const intro = `
+      <h2>${esc('Installe Cap CTT sur ton téléphone')}</h2>
+      <p>${esc("Elle s'ouvrira comme une vraie application, même sans réseau, et tes données seront mieux protégées.")}</p>`;
+  const plusTard = `<button class="lien" id="installer-plus-tard" type="button">${esc('Plus tard')}</button>`;
+  if (mode === 'android') {
+    return `
+    <section class="carte forte" data-test="installer">${intro}
+      <button class="bouton" id="installer" type="button">${esc('Installer')}</button>
+      ${plusTard}
+    </section>`;
+  }
+  return `
+    <section class="carte forte" data-test="installer">${intro}
+      <ol class="etapes">
+        <li>${esc('Touche le bouton Partager (icône carré avec une flèche vers le haut, en bas de Safari).')}</li>
+        <li>${esc("Choisis « Sur l'écran d'accueil ».")}</li>
+        <li>${esc('Touche « Ajouter ».')}</li>
+      </ol>
+      <p class="petit">${esc("Sur iPhone, c'est indispensable pour ne pas perdre tes données.")}</p>
+      ${plusTard}
     </section>`;
 }
 
@@ -68,6 +95,17 @@ function carteSeance(ctx, s) {
 export function brancher(racine, ctx) {
   const jour = ctx.aujourdhui();
   const maj = (champs) => ctx.maj(enregistrerQuotidien(ctx.etat, jour, champs));
+  racine.querySelector('#installer')?.addEventListener('click', async () => {
+    const invitation = ctx.invitationInstallation;
+    if (!invitation) return;
+    ctx.invitationInstallation = null; // un événement ne sert qu'une fois
+    try {
+      await invitation.prompt();
+      await invitation.userChoice;
+    } catch { /* invitation refusée ou déjà utilisée */ }
+    ctx.rendre();
+  });
+  racine.querySelector('#installer-plus-tard')?.addEventListener('click', () => ctx.masquerInstallation());
   racine.querySelector('#aller-choix').addEventListener('click', () => {
     ctx.aller(`#/seance/${racine.querySelector('#choix-coeur').value}`);
   });
