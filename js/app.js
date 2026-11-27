@@ -32,7 +32,9 @@ const ctx = {
     ctx.etat = etat;
     if (!stockage.sauver(etat) && stockage.disponible) {
       ctx.message = "Attention : tes données n'ont pas pu être enregistrées (stockage plein ou bloqué).";
+      return false;
     }
+    return true;
   },
   aller(route) {
     if (location.hash === route) rendre();

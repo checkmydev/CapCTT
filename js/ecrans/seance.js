@@ -142,12 +142,14 @@ function brancherNotes(racine, ctx, enCours) {
       image: valeurEchelle(racine, 'image'), piedExt: valeurEchelle(racine, 'piedExt'),
       confiance: valeurEchelle(racine, 'confiance'), note: racine.querySelector('#note').value.trim(),
     });
-    ctx.maj(etat);
+    const sauve = ctx.maj(etat);
     ctx.precharger?.();
     ecrireEnCours(ctx.store, null);
-    ctx.message = etat.palier > avant
-      ? `Bravo : tu passes au palier ${etat.palier}, ${PALIERS[etat.palier - 1]}.`
-      : 'Séance enregistrée.';
+    if (sauve) {
+      ctx.message = etat.palier > avant
+        ? `Bravo : tu passes au palier ${etat.palier}, ${PALIERS[etat.palier - 1]}.`
+        : 'Séance enregistrée.';
+    }
     ctx.aller('#/accueil');
   });
 }

@@ -42,8 +42,7 @@ export function brancher(racine, ctx) {
       racine.querySelector('#erreurs').textContent = erreurs.join(' · ');
       return;
     }
-    ctx.maj(etat);
-    ctx.message = 'Dates mises à jour.';
+    if (ctx.maj(etat)) ctx.message = 'Dates mises à jour.';
     ctx.rendre();
   });
 
@@ -67,8 +66,7 @@ export function brancher(racine, ctx) {
     try {
       const etat = importerJSON(await fichier.text());
       if (!confirm('Remplacer toutes tes données par cette sauvegarde ?')) return;
-      ctx.maj(etat);
-      ctx.message = 'Sauvegarde importée.';
+      if (ctx.maj(etat)) ctx.message = 'Sauvegarde importée.';
       ctx.aller('#/accueil');
     } catch (e) {
       racine.querySelector('#erreur-import').textContent = `Import impossible : ${e.message}`;
