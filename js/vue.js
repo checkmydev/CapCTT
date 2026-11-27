@@ -10,8 +10,9 @@ export function dateFr(jour) {
   return new Date(a, m - 1, j).toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' });
 }
 
-export function echelle(nom, min, max, valeur, legendeMin, legendeMax) {
-  let h = `<div class="echelle" role="radiogroup">`;
+export function echelle(nom, min, max, valeur, legendeMin, legendeMax, etiquette) {
+  const nomAccessible = etiquette ? ` aria-label="${esc(etiquette)}"` : '';
+  let h = `<div class="echelle" role="radiogroup"${nomAccessible}>`;
   for (let v = min; v <= max; v++) {
     h += `<label><input type="radio" name="${esc(nom)}" value="${esc(v)}"${valeur === v ? ' checked' : ''}><span>${esc(v)}</span></label>`;
   }

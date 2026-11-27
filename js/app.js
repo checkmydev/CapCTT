@@ -76,12 +76,23 @@ function bandeaux() {
   return h;
 }
 
+let derniereRoute = null;
+
 function rendre() {
+  const changement = location.hash !== derniereRoute;
+  derniereRoute = location.hash;
   const racine = document.getElementById('ecran');
   const { nom, param } = route();
   const ecran = ctx.etat.dates ? (ECRANS[nom] ?? accueil) : lancement;
   racine.innerHTML = bandeaux() + ecran.html(ctx, param);
   ecran.brancher?.(racine, ctx, param);
+  if (changement) {
+    const titre = racine.querySelector('h2');
+    if (titre) {
+      titre.setAttribute('tabindex', '-1');
+      titre.focus();
+    }
+  }
   document.querySelector('nav').hidden = !ctx.etat.dates;
   for (const a of document.querySelectorAll('nav a')) a.classList.toggle('actif', a.getAttribute('href') === `#/${nom}`);
 }
@@ -89,7 +100,9 @@ function rendre() {
 async function chargerJSON(url, defaut) {
   try {
     const r = await fetch(url, { cache: 'no-cache' });
-    return r.ok ? await r.json() : defaut;
+    if (!r.ok) return defaut;
+    const donnees = await r.json();
+    return Array.isArray(donnees) ? donnees : defaut;
   } catch {
     return defaut;
   }
@@ -129,6 +142,7 @@ async function demarrer() {
     chargerJSON('contenu/coeurs.json', []),
   ]);
   if (ctx.etat.dates && lireEnCours(store)) history.replaceState(null, '', '#/seance/notes');
+  derniereRoute = location.hash;
   window.addEventListener('hashchange', rendre);
   rendre();
   enregistrerServiceWorker();

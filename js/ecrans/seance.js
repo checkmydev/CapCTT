@@ -44,7 +44,7 @@ function vueAvant(ctx, coeur) {
   const action = disponible(ctx, s.fichier)
     ? `<section class="carte">
          <h2>Ta peur, maintenant, dans cette pente imaginée</h2>
-         ${echelle('peurAvant', 0, 10, null, 'aucune', 'maximale')}
+         ${echelle('peurAvant', 0, 10, null, 'aucune', 'maximale', 'Ta peur, maintenant, dans cette pente imaginée')}
          <p class="erreur" id="erreur" role="alert"></p>
          <button class="bouton" id="commencer">Commencer la séance</button>
        </section>`
@@ -78,10 +78,10 @@ function vueNotes(ctx, enCours) {
       ${partielle ? `<p class="avertissement" data-test="partielle">Séance interrompue : elle sera notée comme partielle et ne comptera pas pour ta progression de pente.</p>` : ''}
     </section>
     <section class="carte">
-      <h3>Ta peur, maintenant, dans la pente imaginée</h3>${echelle('peurApres', 0, 10, null, 'aucune', 'maximale')}
-      <h3>Netteté de l'image mentale</h3>${echelle('image', 1, 5, null, 'floue', 'très nette')}
-      <h3>Ressenti du pied extérieur</h3>${echelle('piedExt', 1, 5, null, 'absent', 'très présent')}
-      <h3>Confiance</h3>${echelle('confiance', 1, 5, null, 'faible', 'totale')}
+      <h3>Ta peur, maintenant, dans la pente imaginée</h3>${echelle('peurApres', 0, 10, null, 'aucune', 'maximale', 'Ta peur, maintenant, dans la pente imaginée')}
+      <h3>Netteté de l'image mentale</h3>${echelle('image', 1, 5, null, 'floue', 'très nette', "Netteté de l'image mentale")}
+      <h3>Ressenti du pied extérieur</h3>${echelle('piedExt', 1, 5, null, 'absent', 'très présent', 'Ressenti du pied extérieur')}
+      <h3>Confiance</h3>${echelle('confiance', 1, 5, null, 'faible', 'totale', 'Confiance')}
       <label>Une note (facultatif) <textarea id="note" rows="3"></textarea></label>
       <p class="erreur" id="erreur" role="alert"></p>
       <button class="bouton" id="enregistrer">Enregistrer</button>
@@ -118,6 +118,11 @@ function commencer(racine, ctx, coeur) {
   });
   ctx.lectureActive = true;
   ctx.audio.src = `audio/${s.fichier}`;
+  try {
+    if ('mediaSession' in navigator && typeof MediaMetadata !== 'undefined') {
+      navigator.mediaSession.metadata = new MediaMetadata({ title: `${coeur}. ${titre(ctx, coeur)}`, artist: 'Cap CTT' });
+    }
+  } catch { /* écran verrouillé sans métadonnées : sans gravité */ }
   const echec = () => {
     if (!ctx.lectureActive) return;
     ctx.lectureActive = false;

@@ -7,7 +7,7 @@ export function html(ctx) {
     <section class="carte forte">
       <h2>Journal des preuves</h2>
       <p>Un virage, un moment où ça a marché. Une phrase suffit. Avant chaque séance, tes dernières preuves te seront rappelées.</p>
-      <textarea id="preuve" rows="2" placeholder="Ex. : première rouge raide sans me bloquer"></textarea>
+      <textarea id="preuve" aria-label="Ta preuve" rows="2" placeholder="Ex. : première rouge raide sans me bloquer"></textarea>
       <button class="bouton" id="ajouter">Ajouter</button>
     </section>
     <section class="carte">

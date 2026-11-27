@@ -26,7 +26,7 @@ export function html(ctx) {
     </section>
     <section class="carte">
       <h2>Choisir une autre séance</h2>
-      <select id="choix-coeur">${ctx.coeurs.map((c) => `<option value="${esc(c.coeur)}">${esc(c.coeur)}. ${esc(c.titre)}</option>`).join('')}</select>
+      <select id="choix-coeur" aria-label="Choisir une séance">${ctx.coeurs.map((c) => `<option value="${esc(c.coeur)}">${esc(c.coeur)}. ${esc(c.titre)}</option>`).join('')}</select>
       <button class="bouton secondaire" id="aller-choix">Ouvrir</button>
     </section>
     <section class="carte">

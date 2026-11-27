@@ -2,6 +2,7 @@ import { esc, formDates, lireDates } from '../vue.js';
 import { PALIERS } from '../programme.js';
 import { definirDates, changerPalier, horodatageLocal } from '../etat.js';
 import { exporterJSON, importerJSON } from '../stockage.js';
+import { ecrireEnCours } from '../lecteur.js';
 import { PRUDENCE } from './lancement.js';
 
 export function html(ctx) {
@@ -61,15 +62,19 @@ export function brancher(racine, ctx) {
   });
 
   racine.querySelector('#importer').addEventListener('change', async (ev) => {
-    const fichier = ev.target.files[0];
+    const champ = ev.target;
+    const fichier = champ.files[0];
     if (!fichier) return;
     try {
       const etat = importerJSON(await fichier.text());
       if (!confirm('Remplacer toutes tes données par cette sauvegarde ?')) return;
-      if (ctx.maj(etat)) ctx.message = 'Sauvegarde importée.';
+      ecrireEnCours(ctx.store, null);
+      if (ctx.maj(etat)) ctx.message = etat.dates ? 'Sauvegarde importée.' : 'Sauvegarde importée : indique à nouveau tes dates.';
       ctx.aller('#/accueil');
     } catch (e) {
       racine.querySelector('#erreur-import').textContent = `Import impossible : ${e.message}`;
+    } finally {
+      champ.value = '';
     }
   });
 }
