@@ -118,8 +118,9 @@ function vueFiche(ctx, n) {
       <h2>Explique-le avec tes mots</h2>
       <label for="explication">${esc(fiche.question || 'Explique ce geste comme si tu le racontais à un autre skieur.')}</label>
       <textarea id="explication" rows="4"></textarea>
+      <p class="petit">Personne ne corrige ta réponse : écris-la, puis compare-la toi-même à la réponse de référence. C'est le fait de reformuler qui t'aide à retenir.</p>
       <p class="erreur" id="erreur" role="alert"></p>
-      <button class="bouton" id="comparer" type="button">Comparer</button>
+      <button class="bouton" id="comparer" type="button">Voir la réponse de référence</button>
       <div id="bloc-reference" aria-live="polite"></div>
     </section>
     <section class="carte">
