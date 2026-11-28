@@ -1,6 +1,7 @@
 // Comprendre : le schéma du virage et les 14 fiches, avec « explique-le avec tes mots ».
 import { esc, dateFr } from '../vue.js';
 import { ficheDe } from '../contenu.js';
+import { virageVuDeDessus, illustrationDeFiche } from '../illustrations.js';
 import { ajouterExplication, explicationsDe, horodatageLocal } from '../etat.js';
 
 const NB_COEURS = 14;
@@ -37,6 +38,7 @@ function carteVirage(virage) {
   return `
     <section class="carte" data-test="schema">
       <h2>Le virage, phase par phase</h2>
+      <div id="illustration-virage">${virageVuDeDessus(virage.phases[choisie].id)}</div>
       <div class="onglets" role="tablist" aria-label="Phases du virage">${onglets}
       </div>
       <div class="panneau" id="panneau-phase" role="tabpanel" tabindex="0" aria-labelledby="onglet-phase-${esc(choisie)}">
@@ -108,6 +110,7 @@ function vueFiche(ctx, n) {
       <h2 data-test="titre-fiche">${esc(n)}. ${esc(titreCoeur(ctx, n))}</h2>
       ${theme ? `<p class="petit">${esc(theme)}</p>` : ''}
     </section>
+    ${illustrationDeFiche(n)}
     ${fiche.principe.length ? `<section class="carte"><h2>L'essentiel</h2>${liste(fiche.principe)}</section>` : ''}
     ${fiche.erreurs.length ? `<section class="carte"><h2>Erreurs typiques</h2>${liste(fiche.erreurs)}</section>` : ''}
     ${fiche.limites.length ? `<section class="carte"><h2>Limites</h2>${liste(fiche.limites)}</section>` : ''}
@@ -146,6 +149,7 @@ export function brancher(racine, ctx, param) {
 function brancherSchema(racine, ctx) {
   const onglets = [...racine.querySelectorAll('[role=tab]')];
   const panneau = racine.querySelector('#panneau-phase');
+  const illustration = racine.querySelector('#illustration-virage');
   if (!onglets.length || !panneau) return;
   const choisir = (index, focus) => {
     phaseChoisie = index;
@@ -155,6 +159,7 @@ function brancherSchema(racine, ctx) {
     });
     panneau.setAttribute('aria-labelledby', onglets[index].id);
     panneau.innerHTML = panneauPhase(ctx.virage, index);
+    if (illustration) illustration.innerHTML = virageVuDeDessus(ctx.virage.phases[index].id);
     if (focus) onglets[index].focus();
   };
   onglets.forEach((onglet, i) => {

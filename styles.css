@@ -133,6 +133,15 @@ main a:not(.bouton):focus-visible, .onglet:focus-visible, .panneau:focus-visible
 .explications li { margin: 8px 0; padding: 10px 12px; background: var(--ciel); border-radius: 14px; }
 main > a.bouton { margin-bottom: 4px; }
 
+/* Illustrations techniques (SVG en ligne) */
+.illustration { margin: 14px 0; padding: 14px 12px 12px; background: var(--surface); color: var(--texte);
+                border-radius: var(--rayon); box-shadow: var(--ombre); }
+.illustration svg { display: block; width: 100%; height: auto; max-width: 440px; margin: 0 auto;
+                    font-family: inherit; overflow: hidden; }
+.illustration svg text { font-family: inherit; }
+.illustration figcaption { margin: 8px 4px 0; color: var(--doux); font-size: .85rem; line-height: 1.35; text-align: center; }
+.carte .illustration { margin: 10px 0 4px; padding: 0; background: none; border-radius: 0; box-shadow: none; }
+
 /* Sur la neige : consigne du jour, bilan, éducatifs personnels */
 .consigne { margin: 10px 0; padding: 14px 16px; border-radius: 16px; background: var(--ciel);
             border-left: 5px solid var(--aube); font-size: 1.45rem; line-height: 1.25; font-weight: 800; }
