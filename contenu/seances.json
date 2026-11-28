@@ -1,5 +1,37 @@
 [
   {
+    "coeur": 3,
+    "palier": 1,
+    "induction": "A",
+    "fichier": "c03_p1_A.mp3",
+    "duree": 931.3,
+    "empreinte": "966b9baca3f20783"
+  },
+  {
+    "coeur": 7,
+    "palier": 6,
+    "induction": "B",
+    "fichier": "c07_p6_B.mp3",
+    "duree": 936.2,
+    "empreinte": "7e75258cd8befcc6"
+  },
+  {
+    "coeur": 13,
+    "palier": null,
+    "induction": "A",
+    "fichier": "c13_A.mp3",
+    "duree": 911.1,
+    "empreinte": "c2ba926348aad96c"
+  },
+  {
+    "coeur": 14,
+    "palier": null,
+    "induction": "B",
+    "fichier": "c14_B.mp3",
+    "duree": 862.2,
+    "empreinte": "e757db78e7f67ab4"
+  },
+  {
     "coeur": null,
     "palier": null,
     "induction": null,
