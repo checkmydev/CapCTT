@@ -52,6 +52,7 @@
     "principe": [
       "Le transfert de charge, c'est charger volontairement le pied extérieur.",
       "C'est un transfert de poids décidé : tu ne l'attends pas, tu le fais.",
+      "Charger, c'est fléchir vers le pied extérieur : la flexion ramène ton centre de gravité au-dessus de ce pied. Descendre vers le sol sans aller vers lui, ce n'est pas charger.",
       "Il gère le déséquilibre que tu as créé par le transfert de masse.",
       "Il se fait tôt, avant la porte : le ski a alors tout le haut du virage pour se déformer.",
       "Pendant que le pied extérieur charge, le pied intérieur s'allège."
@@ -60,13 +61,14 @@
       "Le poids arrive sur le pied extérieur après la porte.",
       "Le poids reste réparti sur les deux pieds : aucun des deux skis ne se déforme vraiment.",
       "Le poids reste sur le ski intérieur, côté montagne, et le ski extérieur dérape.",
-      "La charge arrive d'un coup, en bas du virage, et le ski décroche."
+      "La charge arrive d'un coup, en bas du virage, et le ski décroche.",
+      "Le skieur fléchit, mais vers le sol, entre ses deux pieds : il est plus bas, sans être plus chargé sur le pied extérieur."
     ],
     "limites": [
       "Si tu dois tendre complètement ta jambe d'appui pour résister à la charge, tu perds ton centrage et ta mobilité."
     ],
     "question": "Explique avec tes mots la différence entre transfert de masse et transfert de charge, et quand tu charges ton pied extérieur.",
-    "reference": "Par le transfert de masse, je crée le déséquilibre en m'inclinant vers l'intérieur. Par le transfert de charge, je le gère : je mets volontairement mon poids sur le pied extérieur, pendant que le pied intérieur s'allège. Je le fais tôt, avant la porte, pour que mon ski soit déjà courbé quand je la passe.",
+    "reference": "Par le transfert de masse, je crée le déséquilibre en m'inclinant vers l'intérieur. Par le transfert de charge, je le gère : je mets volontairement mon poids sur le pied extérieur, pendant que le pied intérieur s'allège. Ma flexion ramène mon centre de gravité vers ce pied, et non vers le sol. Je le fais tôt, avant la porte, pour que mon ski soit déjà courbé quand je la passe.",
     "intention": "Charge ton pied extérieur avant la porte",
     "educatifs": [
       "Virages sur le seul ski extérieur, pied intérieur levé dès l'entrée.",
@@ -81,12 +83,14 @@
       "L'appui languette, c'est ton tibia qui presse vers l'avant : la pression va vers l'avant du ski.",
       "La mobilité, c'est une cheville souple et disponible, jamais figée dans la chaussure.",
       "La rotation, c'est tout ton corps qui accompagne le sens du virage, pour orienter tes jambes et ton bassin.",
+      "La rotation se fait à chaque virage, de la même façon, à gauche comme à droite : c'est sa régularité qui rend la charge efficace.",
       "La prise de carre part du bas : chevilles et genoux orientent le ski, tôt, dès l'entrée."
     ],
     "erreurs": [
       "Le tibia quitte la languette à l'entrée : le poids part sur les talons et la spatule n'accroche pas.",
       "Les chevilles sont bloquées : la prise de carre vient seulement de la hanche, et elle arrive tard.",
-      "Le buste reste tourné vers l'ancien virage : les jambes et le bassin ne suivent pas la courbe."
+      "Le buste reste tourné vers l'ancien virage : les jambes et le bassin ne suivent pas la courbe.",
+      "La rotation est là sur certains virages et pas sur d'autres, ou d'un seul côté : la charge devient irrégulière."
     ],
     "limites": [],
     "question": "Explique avec tes mots ce qui fait une charge de qualité, et le rôle de tes chevilles à l'entrée du virage.",
@@ -130,13 +134,14 @@
     "principe": [
       "Le mouvement vertical sert à créer le système d'allègement et de surpression.",
       "Allègement dans la transition : tu es grand et léger, les skis changent de carre facilement.",
-      "Surpression dans la conduite : tu es plus bas, appuyé, et le ski se déforme.",
+      "Surpression dans la conduite : ta flexion ramène ton centre de gravité vers le pied extérieur, et le ski se déforme. Fléchir ne veut pas dire descendre vers le sol.",
       "Résister en flexion, c'est encore pousser : la poussée sur les appuis reste active, même si ta position paraît fixe.",
       "Tu adaptes l'amplitude et le rythme à ta forme, à la neige, à ta vitesse, à la pente et à la courbe que tu veux."
     ],
     "erreurs": [
       "La hauteur du corps ne change pas d'un virage à l'autre : ni allègement, ni surpression.",
       "Le skieur est bas dans la conduite mais il subit : il s'affaisse au lieu de pousser.",
+      "La flexion descend tout droit vers le sol, entre les deux pieds : le skieur est plus bas, mais son pied extérieur n'est pas plus chargé.",
       "L'extension part vers le haut et l'arrière : le poids recule dans la transition.",
       "Le mouvement est toujours le même, quelles que soient la pente et la vitesse."
     ],
@@ -145,7 +150,7 @@
       "Un excès de l'un ou de l'autre peut aussi déplacer ta masse au mauvais endroit."
     ],
     "question": "Explique avec tes mots à quoi sert le mouvement vertical, et ce que veut dire « la résistance en flexion reste une poussée active ».",
-    "reference": "Le mouvement vertical crée un allègement dans la transition et une surpression dans la conduite. Quand je suis bas et que je résiste, je ne suis pas passif : je pousse sur mes appuis, même si on ne me voit pas bouger. Je dose l'amplitude et le rythme selon la pente, la neige, la vitesse et la courbe, sans excès de flexion ni d'extension, pour rester centré.",
+    "reference": "Le mouvement vertical crée un allègement dans la transition et une surpression dans la conduite. Ma flexion ramène mon centre de gravité vers le pied extérieur, pas vers le sol. Quand je suis fléchi et que je résiste, je ne suis pas passif : je pousse sur mes appuis, même si on ne me voit pas bouger. Je dose l'amplitude et le rythme selon la pente, la neige, la vitesse et la courbe, sans excès de flexion ni d'extension, pour rester centré.",
     "intention": "Grandis dans la transition, pousse dans la conduite",
     "educatifs": [
       "Virages avec un mouvement vertical exagéré, puis de plus en plus discret, en gardant le même effet sur le ski.",
@@ -159,7 +164,7 @@
       "Un virage complet réunit tout : de l'angle et de la charge, au bon moment.",
       "Transition : tu es grand et léger, c'est l'allègement.",
       "Entrée : ta masse part vers l'intérieur avant la ligne de pente, puis tu charges ton pied extérieur.",
-      "Conduite : tu es bas et appuyé, une jambe porte, l'autre s'efface, et le ski se déforme.",
+      "Conduite : ta flexion te ramène sur ton pied extérieur, une jambe porte, l'autre s'efface, ton corps tourne avec tes skis, et le ski se déforme.",
       "Sortie : tu relâches la pression, tu te regrandis, et le virage suivant commence déjà."
     ],
     "erreurs": [
@@ -173,7 +178,7 @@
       "Trop d'extension dans la transition ou trop de flexion dans la conduite : ton centrage se dérègle."
     ],
     "question": "Raconte un virage complet avec tes mots, de la transition à la sortie : que fait ta masse, que fait ta charge, et dans quel ordre ?",
-    "reference": "Je sors du virage grand et léger, skis à plat : c'est l'allègement. Tout de suite, ma masse part vers l'intérieur du nouveau virage, avant la ligne de pente, skis encore en travers. Je charge alors volontairement mon pied extérieur, tibia sur la languette, et je conduis bas et appuyé pendant que ma jambe intérieure s'efface. Puis je relâche, je me regrandis, et je bascule déjà dans le suivant.",
+    "reference": "Je sors du virage grand et léger, skis à plat : c'est l'allègement. Tout de suite, ma masse part vers l'intérieur du nouveau virage, avant la ligne de pente, skis encore en travers. Je charge alors volontairement mon pied extérieur, tibia sur la languette, et je fléchis vers lui pour conduire, pendant que ma jambe intérieure s'efface et que tout mon corps tourne avec mes skis. Puis je relâche, je me regrandis, et je bascule déjà dans le suivant.",
     "intention": "Bascule, charge, conduis, puis sors grand et léger",
     "educatifs": [
       "Un seul virage à la fois, très lent, en nommant chaque phase à voix haute, puis arrêt.",

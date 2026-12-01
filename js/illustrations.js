@@ -404,9 +404,9 @@ export function mouvementVertical() {
     hauteur: 200,
     titre: "Le mouvement vertical le long d'un virage",
     description: 'Une courbe montre la hauteur du corps le long du virage : au plus haut dans la transition, '
-      + "c'est l'allègement ; au plus bas dans la conduite, c'est la surpression. "
+      + "c'est l'allègement ; au plus fléchi dans la conduite, le centre de gravité ramené vers le pied extérieur, c'est la surpression. "
       + 'En dessous, les quatre phases : transition, entrée, conduite, sortie.',
-    legende: 'Grand et léger dans la transition, bas et appuyé dans la conduite.',
+    legende: 'Grand et léger dans la transition, fléchi sur le pied extérieur dans la conduite : la flexion va vers ce pied, pas vers le sol.',
     defs: pointe('ill-vertical-haut', ACCENT, 4) + pointe('ill-vertical-bas', AUBE, 3),
     corps,
   });
