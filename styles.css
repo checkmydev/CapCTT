@@ -155,3 +155,45 @@ main > a.bouton { margin-bottom: 4px; }
 
 /* titre ciblé après un changement d'écran : pas de cadre de focus */
 main h2[tabindex="-1"]:focus { outline: none; }
+
+/* Livret : synthèse, évolution en pastilles, liste et formulaire */
+.visuellement-cache { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden;
+                      clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.nav a { min-width: 0; }
+/* cinq onglets sur un petit écran : chaque libellé prend la place dont il a besoin */
+@media (max-width: 420px) { .nav a { flex: 1 1 auto; padding: 14px 2px; font-size: .8rem; } }
+.appreciations { list-style: none; margin: 0; padding: 0; }
+.appreciations li { margin: 6px 0; padding: 8px 12px; background: var(--ciel); border-radius: 14px; }
+.tendance { white-space: nowrap; color: var(--doux); font-weight: 700; }
+.mot-coach { margin: 14px 0 0; padding: 12px 14px; border-radius: 14px; background: var(--surface); border-left: 5px solid var(--aube); }
+.mot-coach span { display: block; color: var(--doux); font-size: .85rem; font-weight: 800; }
+.liens-priorite { display: flex; flex-wrap: wrap; gap: 4px 18px; }
+.liens-priorite a { display: inline-block; padding: 8px 0; }
+.carte > .liens-priorite { margin-bottom: 0; }
+.bienveillance { margin: 12px 0 0; font-style: italic; color: var(--doux); }
+.pastille { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 24px; height: 24px;
+            border-radius: 50%; color: #fff; font-size: .78rem; font-weight: 800; line-height: 1; }
+.niveau-0 { background: var(--alerte); }
+.niveau-1 { background: var(--aube); color: #3a1a05; }
+.niveau-2 { background: var(--glacier); }
+.niveau-3 { background: var(--info); }
+.evolution-ligne { margin: 10px 0; }
+.carte .evolution-ligne h3 { margin: 0 0 4px; font-size: .92rem; color: var(--doux); }
+.pastilles { list-style: none; display: flex; flex-wrap: wrap; gap: 5px; margin: 0; padding: 0; }
+.pastilles li:last-child .pastille { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--texte); }
+.legende-niveaux { list-style: none; display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 14px 0 0; padding: 0;
+                   color: var(--doux); font-size: .85rem; }
+.legende-niveaux li { display: flex; align-items: center; gap: 6px; }
+.legende-niveaux .pastille { width: 20px; height: 20px; font-size: .7rem; }
+.livrets { list-style: none; margin: 0; padding: 0; }
+.livrets li { display: flex; flex-wrap: wrap; align-items: center; margin: 8px 0; padding: 0 4px 0 0; background: var(--ciel); border-radius: 14px; }
+.livrets a { flex: 1 1 100%; min-width: 0; display: flex; flex-direction: column; gap: 4px; padding: 8px 12px;
+             color: var(--texte); text-decoration: none; border-radius: 14px; }
+.livrets .periode { font-weight: 800; color: var(--accent); }
+.niveaux-livret { display: flex; flex-wrap: wrap; gap: 4px 12px; font-weight: 600; font-size: .92rem; }
+.niveaux-livret > span { display: inline-flex; align-items: center; gap: 5px; }
+.livrets .extrait { font-weight: 400; }
+.livrets .lien { flex: none; margin: -8px 0 0 auto; padding: 6px 8px 10px; }
+.dates-livret { display: flex; flex-wrap: wrap; gap: 0 12px; }
+.dates-livret label { flex: 1 1 180px; min-width: 0; }
+.niveaux span { height: auto; min-height: 44px; padding: 8px 14px; text-align: center; line-height: 1.25; }

@@ -10,6 +10,12 @@ export function dateFr(jour) {
   return new Date(a, m - 1, j).toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' });
 }
 
+/** Date courte : « 23 nov. ». */
+export function dateCourte(jour) {
+  const [a, m, j] = jour.split('-').map(Number);
+  return new Date(a, m - 1, j).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' });
+}
+
 export function echelle(nom, min, max, valeur, legendeMin, legendeMax, etiquette) {
   const nomAccessible = etiquette ? ` aria-label="${esc(etiquette)}"` : '';
   let h = `<div class="echelle" role="radiogroup"${nomAccessible}>`;

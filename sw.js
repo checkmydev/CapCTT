@@ -7,7 +7,7 @@ const COQUILLE = [
   './js/contenu.js', './js/illustrations.js',
   './js/ecrans/lancement.js', './js/ecrans/accueil.js', './js/ecrans/seance.js',
   './js/ecrans/preuves.js', './js/ecrans/reglages.js',
-  './js/ecrans/comprendre.js', './js/ecrans/neige.js',
+  './js/ecrans/comprendre.js', './js/ecrans/neige.js', './js/ecrans/livret.js',
   './contenu/seances.json', './contenu/coeurs.json',
   './icones/icone-192.png', './icones/icone-512.png',
   './polices/nunito-latin.woff2', './polices/nunito-latin-ext.woff2',

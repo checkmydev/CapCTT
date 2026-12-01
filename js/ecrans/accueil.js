@@ -5,6 +5,7 @@ import {
   seanceProposee, quotidienDu, enregistrerQuotidien, themeDuJour, educatifsPersoDe, bilanNeigeDu,
 } from '../etat.js';
 import { ficheDe, premierePhrase } from '../contenu.js';
+import { cartePriorite } from './livret.js';
 
 const PHASES = ['Hors programme', 'Phase 1 · Intégrer le geste', 'Phase 2 · Répétition', 'Phase 3 · Grand rayon', 'Phase 4 · Affûtage'];
 
@@ -26,6 +27,7 @@ export function html(ctx) {
     ${carteInstaller(ctx)}
     ${carteEnCours(ctx)}
     ${carteSeance(ctx, s)}
+    ${cartePriorite(ctx)}
     ${carteNeige(ctx, jour)}
     <section class="carte">
       <h2>Avant de chausser</h2>

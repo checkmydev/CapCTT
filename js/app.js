@@ -7,6 +7,7 @@ import * as accueil from './ecrans/accueil.js';
 import * as seance from './ecrans/seance.js';
 import * as comprendre from './ecrans/comprendre.js';
 import * as neige from './ecrans/neige.js';
+import * as livret from './ecrans/livret.js';
 import * as preuves from './ecrans/preuves.js';
 import * as reglages from './ecrans/reglages.js';
 import { lireEnCours, ecrireEnCours } from './lecteur.js';
@@ -14,7 +15,7 @@ import { aPrecharger } from './etat.js';
 import { modeInstallation, estInstallee } from './installation.js';
 import { normaliserVirage } from './contenu.js';
 
-const ECRANS = { accueil, seance, comprendre, neige, preuves, reglages };
+const ECRANS = { accueil, seance, comprendre, neige, livret, preuves, reglages };
 
 const store = (() => {
   try { return globalThis.localStorage; } catch { return undefined; }
