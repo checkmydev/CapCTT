@@ -1,14 +1,15 @@
 // Stockage local de Cap CTT : tout reste sur le téléphone.
 import { validerDates } from './programme.js';
+import { validerLivret, estIdLivret } from './etat.js';
 
 export const CLE = 'capctt.v1';
 export const VERSION = 1;
-const LISTES = ['seances', 'preuves', 'explications', 'neige', 'educatifsPerso', 'quotidien'];
+const LISTES = ['seances', 'preuves', 'explications', 'neige', 'educatifsPerso', 'quotidien', 'livrets'];
 
 export function etatVide() {
   return {
     version: VERSION, dates: null, palier: 1, palierDepuis: null,
-    seances: [], preuves: [], explications: [], neige: [], educatifsPerso: [], quotidien: [],
+    seances: [], preuves: [], explications: [], neige: [], educatifsPerso: [], quotidien: [], livrets: [],
   };
 }
 
@@ -29,6 +30,11 @@ const VALIDATEURS = {
   explications: dateFacultative,
   neige: dateFacultative,
   educatifsPerso: dateFacultative,
+  // livret : identifiant valide et contenu accepté par validerLivret (textes nettoyés)
+  livrets: (o) => {
+    const { livret } = validerLivret(o);
+    return livret && estIdLivret(o.id) ? { id: o.id, ...livret } : null;
+  },
 };
 
 function normaliser(brut) {
@@ -46,6 +52,9 @@ function normaliser(brut) {
     const objets = Array.isArray(brut[cle]) ? brut[cle].filter((x) => x !== null && typeof x === 'object' && !Array.isArray(x)) : [];
     etat[cle] = VALIDATEURS[cle] ? objets.map(VALIDATEURS[cle]).filter((x) => x !== null) : objets;
   }
+  // un seul livret par identifiant (le dernier l'emporte), rangés par date de début
+  etat.livrets = [...new Map(etat.livrets.map((l) => [l.id, l])).values()]
+    .sort((a, b) => a.debut.localeCompare(b.debut));
   return etat;
 }
 

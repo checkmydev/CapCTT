@@ -140,3 +140,129 @@ export function retirerEducatifPerso(etat, theme, index) {
   if (!Number.isInteger(index) || index < 0 || index >= positions.length) return etat;
   return { ...etat, educatifsPerso: etat.educatifsPerso.filter((_, i) => i !== positions[index]) };
 }
+
+// ——— Livret hebdomadaire de l'école de ski : trois fondamentaux notés de 0 à 3 ———
+
+export const NIVEAUX = ['Fait défaut', 'Parfois respecté', 'Plutôt bien respecté', 'Acquis'];
+
+/** Les trois fondamentaux du livret, dans l'ordre d'affichage, avec les fiches qui les travaillent. */
+export const FONDAMENTAUX = [
+  { id: 'inclinaison', nom: 'Inclinaison', article: "l'inclinaison", fiches: [2] },
+  { id: 'rotation', nom: 'Rotation', article: 'la rotation', fiches: [4, 7] },
+  { id: 'charge', nom: 'Charge', article: 'la charge', fiches: [3, 6] },
+];
+
+export const LIMITES_LIVRET = { lieu: 80, commentaire: 500, motCoach: 1000, ressenti: 1000 };
+
+// à niveau égal, la priorité va d'abord à la charge, puis à la rotation, puis à l'inclinaison
+const ORDRE_PRIORITE = ['charge', 'rotation', 'inclinaison'];
+const RE_JOUR = /^\d{4}-\d{2}-\d{2}$/;
+const RE_ID_LIVRET = /^[A-Za-z0-9_-]{1,40}$/;
+const estJour = (d) => typeof d === 'string' && RE_JOUR.test(d) && ajouterJours(d, 0) === d;
+const texteNettoye = (v) => (typeof v === 'string' ? v.trim() : '');
+const estNiveau = (n) => Number.isInteger(n) && n >= 0 && n < NIVEAUX.length;
+
+/** Semaine proposée par défaut : du lundi au dimanche de la dernière semaine écoulée (dimanche compris). */
+export function semaineParDefaut(jour) {
+  const [a, m, j] = jour.split('-').map(Number);
+  const jourSemaine = new Date(Date.UTC(a, m - 1, j)).getUTCDay(); // 0 = dimanche
+  const fin = ajouterJours(jour, -jourSemaine);
+  return { debut: ajouterJours(fin, -6), fin };
+}
+
+/**
+ * Vérifie et nettoie une saisie de livret (sans l'identifiant).
+ * Renvoie { livret, erreurs } ; livret vaut null s'il y a des erreurs.
+ */
+export function validerLivret(saisie) {
+  const s = saisie && typeof saisie === 'object' ? saisie : {};
+  const erreurs = [];
+  if (!estJour(s.debut)) erreurs.push('Indique la date de début de la semaine.');
+  if (!estJour(s.fin)) erreurs.push('Indique la date de fin de la semaine.');
+  if (estJour(s.debut) && estJour(s.fin) && s.fin < s.debut) erreurs.push('La fin doit être le même jour que le début, ou après.');
+  const fondamentaux = {};
+  for (const f of FONDAMENTAUX) {
+    const brut = s.fondamentaux?.[f.id];
+    const niveau = brut && typeof brut === 'object' ? brut.niveau : undefined;
+    if (!estNiveau(niveau)) erreurs.push(`Choisis un niveau pour ${f.article}.`);
+    const commentaire = texteNettoye(brut?.commentaire);
+    if (commentaire.length > LIMITES_LIVRET.commentaire) {
+      erreurs.push(`Commentaire sur ${f.article} : ${LIMITES_LIVRET.commentaire} caractères au plus.`);
+    }
+    fondamentaux[f.id] = { niveau, commentaire };
+  }
+  const textes = { lieu: texteNettoye(s.lieu), motCoach: texteNettoye(s.motCoach), ressenti: texteNettoye(s.ressenti) };
+  const noms = { lieu: 'Lieu', motCoach: 'Mot du coach', ressenti: 'Ton ressenti' };
+  for (const cle of Object.keys(textes)) {
+    if (textes[cle].length > LIMITES_LIVRET[cle]) erreurs.push(`${noms[cle]} : ${LIMITES_LIVRET[cle]} caractères au plus.`);
+  }
+  if (erreurs.length) return { livret: null, erreurs };
+  return { livret: { debut: s.debut, fin: s.fin, lieu: textes.lieu, fondamentaux, motCoach: textes.motCoach, ressenti: textes.ressenti }, erreurs: [] };
+}
+
+export const estIdLivret = (id) => typeof id === 'string' && RE_ID_LIVRET.test(id);
+
+// identifiant lisible et stable : la date de début, suffixée si elle est déjà prise
+function nouvelIdLivret(etat, debut) {
+  const pris = new Set(etat.livrets.map((l) => l.id));
+  let id = `l${debut}`;
+  for (let n = 2; pris.has(id); n++) id = `l${debut}-${n}`;
+  return id;
+}
+
+const parDebut = (a, b) => a.debut.localeCompare(b.debut);
+
+/**
+ * Enregistre un livret ; s'il porte l'identifiant d'un livret existant, il le remplace (modification).
+ * Renvoie { etat, erreurs } ; en cas d'erreur l'état est inchangé.
+ */
+export function enregistrerLivret(etat, saisie) {
+  const { livret, erreurs } = validerLivret(saisie);
+  if (saisie?.id !== undefined && !estIdLivret(saisie.id)) erreurs.push('Livret introuvable.');
+  if (erreurs.length) return { etat, erreurs };
+  const id = saisie.id ?? nouvelIdLivret(etat, livret.debut);
+  const livrets = [...etat.livrets.filter((l) => l.id !== id), { id, ...livret }].sort(parDebut);
+  return { etat: { ...etat, livrets }, erreurs: [] };
+}
+
+export function retirerLivret(etat, id) {
+  if (!etat.livrets.some((l) => l.id === id)) return etat;
+  return { ...etat, livrets: etat.livrets.filter((l) => l.id !== id) };
+}
+
+export function livretDe(etat, id) {
+  return etat.livrets.find((l) => l.id === id) ?? null;
+}
+
+/** Livrets, le plus récent d'abord (à date égale, le dernier saisi d'abord). */
+export function livretsTries(etat) {
+  return [...etat.livrets].reverse().sort((a, b) => parDebut(b, a));
+}
+
+/** Pour chaque fondamental, ses niveaux semaine après semaine, du plus ancien au plus récent : [{ id, debut, niveau }]. */
+export function evolution(etat) {
+  const chrono = livretsTries(etat).reverse();
+  return Object.fromEntries(FONDAMENTAUX.map((f) => [
+    f.id, chrono.map((l) => ({ id: l.id, debut: l.debut, niveau: l.fondamentaux[f.id].niveau })),
+  ]));
+}
+
+/**
+ * Synthèse du dernier livret : points forts (niveau 2 ou 3), à travailler (0 ou 1),
+ * priorité (niveau le plus bas) et tendance de chaque fondamental par rapport au livret précédent.
+ * null s'il n'y a encore aucun livret.
+ */
+export function syntheseLivret(etat) {
+  const [dernier, precedent] = livretsTries(etat);
+  if (!dernier) return null;
+  const niveau = (l, id) => l.fondamentaux[id].niveau;
+  const pointsForts = FONDAMENTAUX.filter((f) => niveau(dernier, f.id) >= 2).map((f) => f.id);
+  const aTravailler = FONDAMENTAUX.filter((f) => niveau(dernier, f.id) <= 1).map((f) => f.id);
+  const priorite = ORDRE_PRIORITE.reduce((p, id) => (niveau(dernier, id) < niveau(dernier, p) ? id : p));
+  const tendances = Object.fromEntries(FONDAMENTAUX.map((f) => {
+    if (!precedent) return [f.id, null];
+    const ecart = niveau(dernier, f.id) - niveau(precedent, f.id);
+    return [f.id, ecart > 0 ? 'mieux' : ecart < 0 ? 'moins bien' : 'stable'];
+  }));
+  return { pointsForts, aTravailler, priorite, tendances };
+}
