@@ -412,15 +412,96 @@ export function mouvementVertical() {
   });
 }
 
+/* ---------- 6. Le facteur de charge : où va le bassin ? ---------- */
+
+export function facteurDeCharge() {
+  // deux panneaux, skieur vu de dos dans un virage à gauche : intérieur à gauche, pied extérieur à droite
+  const NEIGE = 214;
+  const LARGEUR_PANNEAU = 160;
+  const JAMBE = 96; // jambe extérieure tendue, du bassin au pied
+  const DIR = [-Math.SQRT1_2, -Math.SQRT1_2]; // du pied vers le bassin, à 45°
+  const pied = (ox) => [ox + 128, NEIGE - 8];
+  const surLigne = (ox, d) => [pied(ox)[0] + DIR[0] * d, pied(ox)[1] + DIR[1] * d];
+
+  // genou d'une jambe pliée : cuisse et tibia de longueurs fixes, genou du côté de la neige
+  const genou = (hanche, cheville, cuisse = 52, tibia = 50) => {
+    const dx = cheville[0] - hanche[0];
+    const dy = cheville[1] - hanche[1];
+    const d = Math.hypot(dx, dy);
+    const a = (cuisse * cuisse - tibia * tibia + d * d) / (2 * d);
+    const h = Math.sqrt(Math.max(0, cuisse * cuisse - a * a));
+    const mx = hanche[0] + (dx * a) / d;
+    const my = hanche[1] + (dy * a) / d;
+    return [mx - (dy * h) / d, my + (dx * h) / d];
+  };
+  const ski = ([x, y]) => `<rect x="-20" y="-3" width="40" height="6" rx="2.5" transform="translate(${n(x)} ${n(y + 5)}) rotate(-38)" style="fill:${ENCRE}"/>`;
+  // buste, tête et bras au-dessus du bassin, légèrement penchés vers l'intérieur
+  const hautDuCorps = ([x, y], couleur, opacite = 1) => `
+    <g opacity="${opacite}">
+      ${trait(chemin([[x, y], [x - 8, y - 52]]), couleur, 5)}
+      <circle cx="${n(x - 12)}" cy="${n(y - 66)}" r="10" stroke-width="3" style="stroke:${couleur}"/>
+      ${trait(chemin([[x - 8, y - 46], [x - 28, y - 22], [x - 32, y - 6]]), couleur, 3)}
+      ${trait(chemin([[x - 6, y - 46], [x + 12, y - 24], [x + 18, y - 8]]), couleur, 3)}
+    </g>`;
+  const bassin = ([x, y], couleur, plein = true) => `<circle cx="${n(x)}" cy="${n(y)}" r="5" stroke-width="2.5" style="stroke:${couleur};fill:${plein ? couleur : SURFACE}"/>`;
+
+  const panneau = (ox, juste) => {
+    const p = pied(ox);
+    const depart = surLigne(ox, JAMBE);
+    const arrivee = juste ? surLigne(ox, 56) : [depart[0] - 30, depart[1] + 36];
+    const couleur = juste ? ACCENT : AUBE;
+    const jambe = juste
+      ? trait(chemin([arrivee, genou(arrivee, p), p]), ENCRE, 6)
+      : trait(chemin([arrivee, p]), ENCRE, 6);
+    const angle = juste ? '45°' : 'plus couché';
+    return `
+      ${trait(`M${ox + 8} ${NEIGE} H${ox + LARGEUR_PANNEAU - 8}`, BORD, 3)}
+      ${juste
+    ? trait(chemin([p, surLigne(ox, JAMBE + 14)]), DOUX, 1.5, 'stroke-dasharray="4 5"')
+    : trait(`M${n(depart[0] - 40)} ${n(depart[1])} H${n(depart[0] + 10)}`, DOUX, 1.5, 'stroke-dasharray="4 5"')}
+      ${trait(chemin([depart, p]), DOUX, 3, 'stroke-dasharray="2 6" opacity="0.8"')}
+      ${bassin(depart, DOUX, false)}
+      ${jambe}
+      ${ski(p)}
+      ${hautDuCorps(arrivee, ENCRE)}
+      ${trait(chemin([[depart[0] + (arrivee[0] - depart[0]) * 0.25, depart[1] + (arrivee[1] - depart[1]) * 0.25],
+    [depart[0] + (arrivee[0] - depart[0]) * 0.72, depart[1] + (arrivee[1] - depart[1]) * 0.72]]), couleur, 3.5,
+    `marker-end="url(#ill-facteur-${juste ? 'juste' : 'faux'})"`)}
+      ${bassin(arrivee, couleur)}
+      ${texte(ox + LARGEUR_PANNEAU / 2, 22, juste ? 'Juste' : 'Faux', { ancre: 'middle', graisse: 800, taille: 16, couleur })}
+      ${texte(p[0] - 6, NEIGE + 20, angle, { ancre: 'end', graisse: 600, couleur: DOUX })}`;
+  };
+
+  const corps = `
+    ${trait(`M${LARGEUR_PANNEAU} 12 V${NEIGE + 26}`, BORD, 1.5, 'stroke-dasharray="3 5"')}
+    ${panneau(0, true)}
+    ${panneau(LARGEUR_PANNEAU, false)}`;
+
+  return figure({
+    id: 'facteur',
+    hauteur: 244,
+    titre: 'Le facteur de charge : où va le bassin ?',
+    description: "Deux skieurs vus de dos, incliné vers l'intérieur du virage, le point clair marque le bassin de départ. "
+      + 'Juste : le bassin glisse vers le pied extérieur, le long de la ligne à 45° qui les relie ; '
+      + "la jambe extérieure se plie, l'inclinaison reste la même, et le pied extérieur est chargé. "
+      + "Faux : le bassin tombe vers l'intérieur et vers le sol ; la jambe extérieure reste longue et se couche, "
+      + "le skieur s'incline davantage mais ne charge pas son pied extérieur.",
+    legende: "Charger, c'est plier la jambe extérieure pour amener le bassin vers le pied extérieur. "
+      + "Si le bassin tombe vers l'intérieur, tu t'inclines davantage, mais ton pied extérieur n'est pas chargé.",
+    defs: pointe('ill-facteur-juste', ACCENT, 4) + pointe('ill-facteur-faux', AUBE, 4),
+    corps,
+  });
+}
+
 /* ---------- Quelle illustration pour quelle fiche ---------- */
 
 const PAR_FICHE = {
   1: skiDeformation,
   2: masseEtCharge,
-  3: masseEtCharge,
+  3: [facteurDeCharge, masseEtCharge],
   5: masseEtCharge,
   4: appuiLanguette,
-  6: mouvementVertical,
+  6: [facteurDeCharge, mouvementVertical],
   7: virageVuDeDessus,
   8: virageVuDeDessus,
   11: virageVuDeDessus,
@@ -428,5 +509,6 @@ const PAR_FICHE = {
 
 /** Illustration de la fiche du cœur demandé ; chaîne vide s'il n'y en a pas. */
 export function illustrationDeFiche(coeur) {
-  return typeof coeur === 'number' && Object.hasOwn(PAR_FICHE, coeur) ? PAR_FICHE[coeur]() : '';
+  if (typeof coeur !== 'number' || !Object.hasOwn(PAR_FICHE, coeur)) return '';
+  return [PAR_FICHE[coeur]].flat().map((dessin) => dessin()).join('');
 }

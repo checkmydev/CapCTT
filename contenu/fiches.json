@@ -53,6 +53,7 @@
       "Le transfert de charge, c'est charger volontairement le pied extérieur.",
       "C'est un transfert de poids décidé : tu ne l'attends pas, tu le fais.",
       "Charger, c'est fléchir vers le pied extérieur : la flexion ramène ton centre de gravité au-dessus de ce pied. Descendre vers le sol sans aller vers lui, ce n'est pas charger.",
+      "Le facteur de charge : ta jambe extérieure se plie, et ton bassin glisse vers ton pied extérieur, le long de la ligne qui les relie. Ton inclinaison ne change pas : c'est ce rapprochement qui charge le pied.",
       "Il gère le déséquilibre que tu as créé par le transfert de masse.",
       "Il se fait tôt, avant la porte : le ski a alors tout le haut du virage pour se déformer.",
       "Pendant que le pied extérieur charge, le pied intérieur s'allège."
@@ -62,15 +63,17 @@
       "Le poids reste réparti sur les deux pieds : aucun des deux skis ne se déforme vraiment.",
       "Le poids reste sur le ski intérieur, côté montagne, et le ski extérieur dérape.",
       "La charge arrive d'un coup, en bas du virage, et le ski décroche.",
-      "Le skieur fléchit, mais vers le sol, entre ses deux pieds : il est plus bas, sans être plus chargé sur le pied extérieur."
+      "Le bassin tombe vers l'intérieur et vers le sol : la jambe extérieure reste longue et se couche. Le skieur s'incline davantage, c'est encore du transfert de masse, mais son pied extérieur n'est pas chargé."
     ],
     "limites": [
       "Si tu dois tendre complètement ta jambe d'appui pour résister à la charge, tu perds ton centrage et ta mobilité."
     ],
-    "question": "Explique avec tes mots la différence entre transfert de masse et transfert de charge, et quand tu charges ton pied extérieur.",
-    "reference": "Par le transfert de masse, je crée le déséquilibre en m'inclinant vers l'intérieur. Par le transfert de charge, je le gère : je mets volontairement mon poids sur le pied extérieur, pendant que le pied intérieur s'allège. Ma flexion ramène mon centre de gravité vers ce pied, et non vers le sol. Je le fais tôt, avant la porte, pour que mon ski soit déjà courbé quand je la passe.",
-    "intention": "Charge ton pied extérieur avant la porte",
+    "question": "Quand tu charges, où va ton bassin, et que fait ta jambe extérieure ? En quoi est-ce différent du transfert de masse, et à quel moment charges-tu ?",
+    "reference": "Par le transfert de masse, je crée le déséquilibre en m'inclinant vers l'intérieur. Par le transfert de charge, je le gère : je mets volontairement mon poids sur le pied extérieur, pendant que le pied intérieur s'allège. Pour charger, je plie ma jambe extérieure : mon bassin glisse vers mon pied extérieur, le long de la ligne qui les relie, et mon inclinaison ne change pas. Si mon bassin tombait vers l'intérieur, ma jambe resterait longue : je m'inclinerais davantage sans charger mon pied. Je le fais tôt, avant la porte, pour que mon ski soit déjà courbé quand je la passe.",
+    "intention": "Bassin vers le pied extérieur, avant la porte",
     "educatifs": [
+      "À l'arrêt, en travers de la pente : plie ta jambe aval et sens ton bassin se rapprocher de ton pied aval, sans t'incliner davantage vers la montagne.",
+      "À chaque entrée de virage, demande-toi : mon bassin va-t-il vers mon pied extérieur, ou tombe-t-il vers l'intérieur ?",
       "Virages sur le seul ski extérieur, pied intérieur levé dès l'entrée.",
       "Pas tournants : passe d'un pied à l'autre en posant franchement le poids sur le nouveau pied extérieur.",
       "Dans un tracé facile, dis « pied » à voix haute au moment où tu charges : il doit arriver avant la porte."
